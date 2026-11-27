@@ -1,16 +1,22 @@
-# 光翼 / 藏宝阁 文档站
+# 光翼 / 藏宝阁 VitePress 交互式文档站 🕊️
+
+[![GitHub - Plugin](https://img.shields.io/badge/GitHub-插件主仓-181717?logo=github&style=for-the-badge)](https://github.com/VincentZyuApps/koishi-plugin-wydashen-guangyi-query)
+[![Gitee - Plugin](https://img.shields.io/badge/Gitee-插件主仓-C71D23?logo=gitee&style=for-the-badge)](https://gitee.com/vincent-zyu/koishi-plugin-wydashen-guangyi-query)
+[![GitHub - Docs](https://img.shields.io/badge/GitHub-文档页面-181717?logo=github&style=for-the-badge)](https://github.com/VincentZyuApps/wydashen-guangyi-query-vitepress-doc-page)
+[![Gitee - Docs](https://img.shields.io/badge/Gitee-文档页面-C71D23?logo=gitee&style=for-the-badge)](https://gitee.com/vincent-zyu/wydashen-guangyi-query-vitepress-doc-page)
 
 ![VitePress](https://img.shields.io/badge/VitePress-1.6-646cff) ![Vue](https://img.shields.io/badge/Vue-3.5-42b883) ![Node](https://img.shields.io/badge/Node-%3E%3D18-339933) ![html--to--image](https://img.shields.io/badge/html--to--image-1.11-2f6fed) ![License](https://img.shields.io/badge/license-MIT-222222)
 
-VitePress 站点：光翼 / 衣柜在线查询 + API 文档，三风格可切换。
+VitePress 交互式文档与数据可视化站点：光翼 / 藏宝阁衣柜在线查询 + 接口 API 文档，支持三种样式风格即时切换。
 
-线上：https://vincentzyuapps.github.io/koishi-plugin-wydashen-guangyi-query/
+- 🌐 **线上文档站 (GitHub Pages)**: [https://vincentzyuapps.github.io/wydashen-guangyi-query-vitepress-doc-page/](https://vincentzyuapps.github.io/wydashen-guangyi-query-vitepress-doc-page/)
+- 📦 **配套 Koishi 插件**: [koishi-plugin-wydashen-guangyi-query](https://github.com/VincentZyuApps/koishi-plugin-wydashen-guangyi-query)
 
 ## 本地运行（默认端口 61127）
 
 ```bash
 yarn install
-yarn dev      # http://localhost:61127/koishi-plugin-wydashen-guangyi-query/
+yarn dev      # http://localhost:61127/wydashen-guangyi-query-vitepress-doc-page/
 ```
 
 ## 构建 / 预览

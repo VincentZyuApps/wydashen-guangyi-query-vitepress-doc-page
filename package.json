@@ -1,5 +1,5 @@
 {
-  "name": "koishi-plugin-wydashen-guangyi-query-docs",
+  "name": "wydashen-guangyi-query-vitepress-doc-page",
   "private": true,
   "version": "0.1.0",
   "type": "module",
