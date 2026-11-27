@@ -12,6 +12,14 @@ VitePress 交互式文档与数据可视化站点：光翼 / 藏宝阁衣柜在�
 - 🌐 **线上文档站 (GitHub Pages)**: [https://vincentzyuapps.github.io/wydashen-guangyi-query-vitepress-doc-page/](https://vincentzyuapps.github.io/wydashen-guangyi-query-vitepress-doc-page/)
 - 📦 **配套 Koishi 插件**: [koishi-plugin-wydashen-guangyi-query](https://github.com/VincentZyuApps/koishi-plugin-wydashen-guangyi-query)
 
+---
+
+## 📸 站点预览
+
+[![VitePress 站点预览](preview.png)](https://vincentzyuapps.github.io/wydashen-guangyi-query-vitepress-doc-page/)
+
+---
+
 ## 本地运行（默认端口 61127）
 
 ```bash
