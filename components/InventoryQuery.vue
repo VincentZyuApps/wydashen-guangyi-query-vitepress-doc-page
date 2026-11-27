@@ -34,9 +34,22 @@ interface RecentInventoryEntry {
 
 const RECENT_KEY = 'wgd:recent:inventory:v1'
 const STYLE_KEY = 'wgd:inventory:style'
+const SOURCE_KEY = 'wgd:inventory:showsource'
 
 const savedStyle = (typeof localStorage !== 'undefined' ? localStorage.getItem(STYLE_KEY) : null) as InventoryStyle | null
 const style = ref<InventoryStyle>(savedStyle || 'lxgw')
+
+const showSource = ref(
+  typeof localStorage !== 'undefined'
+    ? localStorage.getItem(SOURCE_KEY) === '1'
+    : false,
+)
+
+watch(showSource, (val) => {
+  try {
+    localStorage.setItem(SOURCE_KEY, val ? '1' : '0')
+  } catch {}
+})
 
 watch(style, (val) => {
   try {
@@ -189,6 +202,15 @@ function onClearRecent() {
         </div>
         <div class="result-actions">
           <StyleSwitcher v-model="style" />
+          <button
+            type="button"
+            class="source-toggle"
+            :class="{ active: showSource }"
+            :title="showSource ? '隐藏名称来源' : '显示名称来源'"
+            @click="showSource = !showSource"
+          >
+            🏷️ 来源
+          </button>
           <button v-if="fromCache" class="refresh-btn" @click="refresh">
             🔄 刷新
           </button>
@@ -202,6 +224,7 @@ function onClearRecent() {
         :is="styleComp"
         :categories="data.categories || []"
         :line="line"
+        :show-source="showSource"
       />
     </section>
 

@@ -24,8 +24,18 @@ export interface LightResponse {
 export interface InventoryItem {
   id: string
   name: string
+  nameSource?: string
   season?: string
   icon?: string
+}
+
+export const NAME_SOURCE_LABELS: Record<string, string> = {
+  official: '官方名',
+  valuable: '官方珍稀',
+  filters: '官方筛选',
+  sh: '手工库',
+  fallback: '分类兜底',
+  id: '原始ID',
 }
 
 export interface InventoryCategory {
