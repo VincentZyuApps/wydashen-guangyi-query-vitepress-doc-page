@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
+import { computed, markRaw, onMounted, ref, watch } from 'vue'
 import {
   getJson,
   iconUrl,
@@ -15,7 +15,13 @@ import {
 } from '../lib/recent'
 import LineSwitch from './LineSwitch.vue'
 import ExportActions from './ExportActions.vue'
+import StyleSwitcher from './StyleSwitcher.vue'
 import RecentQueries from './RecentQueries.vue'
+import InventoryVitepress from './inventory/InventoryVitepress.vue'
+import InventoryLxgw from './inventory/InventoryLxgw.vue'
+import InventoryApple from './inventory/InventoryApple.vue'
+
+type InventoryStyle = 'vitepress' | 'lxgw' | 'apple'
 
 interface RecentInventoryEntry {
   id: string
@@ -27,6 +33,26 @@ interface RecentInventoryEntry {
 }
 
 const RECENT_KEY = 'wgd:recent:outfit:v1'
+const STYLE_KEY = 'wgd:inventory:style'
+
+const savedStyle = (typeof localStorage !== 'undefined' ? localStorage.getItem(STYLE_KEY) : null) as InventoryStyle | null
+const style = ref<InventoryStyle>(savedStyle || 'vitepress')
+
+watch(style, (val) => {
+  try {
+    localStorage.setItem(STYLE_KEY, val)
+  } catch {}
+})
+
+const styleComp = computed(() =>
+  markRaw(
+    style.value === 'lxgw'
+      ? InventoryLxgw
+      : style.value === 'apple'
+        ? InventoryApple
+        : InventoryVitepress,
+  ),
+)
 
 const uuid = ref('')
 const line = ref<Line>('direct')
@@ -148,7 +174,11 @@ function onClearRecent() {
     <p v-if="error" class="query-error">{{ error }}</p>
     <p v-if="loading" class="result-sub">查询中，请稍候…</p>
 
-    <section v-if="data" ref="resultRef" class="result-card">
+    <section
+      v-if="data"
+      ref="resultRef"
+      :class="['result-card', `inventory-style-${style}`]"
+    >
       <div class="result-head">
         <div>
           <h2 class="result-title">藏宝阁衣柜</h2>
@@ -158,6 +188,7 @@ function onClearRecent() {
           </p>
         </div>
         <div class="result-actions">
+          <StyleSwitcher v-model="style" />
           <button v-if="fromCache" class="refresh-btn" @click="refresh">
             🔄 刷新
           </button>
@@ -167,28 +198,11 @@ function onClearRecent() {
         <div class="stat"><b>{{ total }}</b><span>分组条目</span></div>
         <div class="stat"><b>{{ uniqueTotal }}</b><span>去重数量</span></div>
       </div>
-      <div v-for="category in data.categories || []" :key="category.key">
-        <h3 class="category-title">
-          {{ category.label }}（{{ category.count }}）
-        </h3>
-        <div class="inventory-grid">
-          <div
-            v-for="item in category.items"
-            :key="item.id"
-            class="inventory-item"
-          >
-            <img
-              v-if="item.icon"
-              :src="iconUrl(item.icon, line)"
-              :alt="item.name"
-              crossOrigin="anonymous"
-              loading="lazy"
-            />
-            <span>{{ item.name }}</span>
-            <span v-if="item.season">{{ item.season }}</span>
-          </div>
-        </div>
-      </div>
+      <component
+        :is="styleComp"
+        :categories="data.categories || []"
+        :line="line"
+      />
     </section>
 
     <ExportActions

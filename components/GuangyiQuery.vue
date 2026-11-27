@@ -24,9 +24,9 @@ import LineSwitch from './LineSwitch.vue'
 import ExportActions from './ExportActions.vue'
 import StyleSwitcher from './StyleSwitcher.vue'
 import RecentQueries from './RecentQueries.vue'
-import WingVitepress from './wing/WingVitepress.vue'
-import WingLxgw from './wing/WingLxgw.vue'
-import WingApple from './wing/WingApple.vue'
+import GuangyiVitepress from './guangyi/GuangyiVitepress.vue'
+import GuangyiLxgw from './guangyi/GuangyiLxgw.vue'
+import GuangyiApple from './guangyi/GuangyiApple.vue'
 
 interface RecentLightEntry {
   id: string
@@ -69,10 +69,10 @@ watch(style, (v) => {
 const styleComp = computed(() =>
   markRaw(
     style.value === 'lxgw'
-      ? WingLxgw
+      ? GuangyiLxgw
       : style.value === 'apple'
-        ? WingApple
-        : WingVitepress,
+        ? GuangyiApple
+        : GuangyiVitepress,
   ),
 )
 
@@ -270,7 +270,7 @@ function onClearRecent() {
     <ExportActions
       v-if="hasResult"
       :target="resultRef"
-      :filename="`light-${role}`"
+      :filename="`guangyi-${role}`"
     />
   </div>
 </template>

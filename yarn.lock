@@ -441,13 +441,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@fontsource/noto-sans-sc@npm:^5.3.1":
-  version: 5.3.1
-  resolution: "@fontsource/noto-sans-sc@npm:5.3.1"
-  checksum: 10c0/233d9b61f205466ff9a7c8d66719a880885fe71971a665b8e1dda745158775014efa99520b146b18e2cf66ad175dcbab872b77d574bcba4eda1a2db067920cde
-  languageName: node
-  linkType: hard
-
 "@iconify-json/simple-icons@npm:^1.2.21":
   version: 1.2.104
   resolution: "@iconify-json/simple-icons@npm:1.2.104"
@@ -477,6 +470,13 @@ __metadata:
   version: 1.6.0
   resolution: "@jridgewell/sourcemap-codec@npm:1.6.0"
   checksum: 10c0/b5be700e45a775f218589c3466c4ffea630582b4988657652da464e5ab8a7d18bf928ee4fd2363fb346ede4bea9c6ff0bae05a538358c4565ece6199531b5f72
+  languageName: node
+  linkType: hard
+
+"@luzixu/harmonyos-sans@npm:^0.1.2":
+  version: 0.1.2
+  resolution: "@luzixu/harmonyos-sans@npm:0.1.2"
+  checksum: 10c0/ab95621179f8ce2ccf223ff5bb323d169513b7a4f964483a4130bb9daab67e8262f0a538d52c476926c760b01d332a649c77fb7bda136178aadd65b018c6065c
   languageName: node
   linkType: hard
 
@@ -1985,7 +1985,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "wydashen-guangyi-query-vitepress-doc-page@workspace:."
   dependencies:
-    "@fontsource/noto-sans-sc": "npm:^5.3.1"
+    "@luzixu/harmonyos-sans": "npm:^0.1.2"
     html-to-image: "npm:^1.11.13"
     lxgw-wenkai-webfont: "npm:^1.7.0"
     vitepress: "npm:^1.6.4"
