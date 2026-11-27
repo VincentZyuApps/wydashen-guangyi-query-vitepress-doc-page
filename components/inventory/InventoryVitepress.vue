@@ -1,9 +1,10 @@
 <script setup lang="ts">
-import { iconUrl, type Line, type InventoryCategory } from '../api'
+import { iconUrl, NAME_SOURCE_LABELS, type Line, type InventoryCategory } from '../api'
 
 defineProps<{
   categories: InventoryCategory[]
   line: Line
+  showSource?: boolean
 }>()
 </script>
 
@@ -32,6 +33,9 @@ defineProps<{
           />
           <span class="item-name">{{ item.name }}</span>
           <span v-if="item.season" class="item-season">{{ item.season }}</span>
+          <span v-if="showSource && item.nameSource" class="item-source">
+            {{ NAME_SOURCE_LABELS[item.nameSource] || item.nameSource }}
+          </span>
         </div>
       </div>
     </div>
