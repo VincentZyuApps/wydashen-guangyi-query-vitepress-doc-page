@@ -75,40 +75,40 @@
 
 .inv-lxgw-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(136px, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 8px 10px;
 }
 .inv-lxgw-card {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: flex-start;
-  gap: 8px;
-  padding: 12px 8px 10px;
+  gap: 4px;
+  padding: 8px 6px 6px;
   background: rgba(255, 255, 255, 0.14);
   border: 1.5px solid rgba(255, 255, 255, 0.28);
   border-radius: 12px;
   backdrop-filter: blur(6px);
   text-align: center;
   transition: transform 0.18s ease, background 0.18s ease;
-  min-height: 124px;
+  min-height: 118px;
 }
 .inv-lxgw-card:hover {
   transform: translateY(-2px);
   background: rgba(255, 255, 255, 0.22);
 }
 .inv-lxgw-icon {
-  width: 64px;
-  height: 64px;
+  width: 74px;
+  height: 74px;
   object-fit: contain;
   filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.28));
   flex-shrink: 0;
 }
 .inv-lxgw-name {
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 700;
   color: #fff;
-  line-height: 1.35;
+  line-height: 1.25;
   white-space: normal;
   word-break: break-word;
   overflow-wrap: anywhere;
