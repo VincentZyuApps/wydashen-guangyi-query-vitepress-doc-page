@@ -8,19 +8,19 @@ hero:
   actions:
     - theme: brand
       text: 🪽 光翼查询
-      link: /light
+      link: /docs/light
     - theme: alt
       text: 👗 衣柜查询
-      link: /inventory
+      link: /docs/inventory
     - theme: alt
       text: 📖 API 文档
       link: /docs/api
     - theme: alt
       text: 🆔 获取国服玩家ID教程
-      link: /tutorial
+      link: /docs/tutorial
     - theme: alt
       text: 🤖 Koishi插件
-      link: /koishi-plugin
+      link: /docs/koishi-plugin
 
 features:
   - title: 🪽 光翼查询
