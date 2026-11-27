@@ -13,6 +13,7 @@ import {
   pushRecent,
   removeRecent,
 } from '../lib/recent'
+import { useItemTip } from '../lib/itemTip'
 import LineSwitch from './LineSwitch.vue'
 import ExportActions from './ExportActions.vue'
 import StyleSwitcher from './StyleSwitcher.vue'
@@ -34,22 +35,17 @@ interface RecentInventoryEntry {
 
 const RECENT_KEY = 'wgd:recent:inventory:v1'
 const STYLE_KEY = 'wgd:inventory:style'
-const SOURCE_KEY = 'wgd:inventory:showsource'
 
 const savedStyle = (typeof localStorage !== 'undefined' ? localStorage.getItem(STYLE_KEY) : null) as InventoryStyle | null
 const style = ref<InventoryStyle>(savedStyle || 'lxgw')
 
-const showSource = ref(
-  typeof localStorage !== 'undefined'
-    ? localStorage.getItem(SOURCE_KEY) === '1'
-    : false,
-)
+const tip = useItemTip()
 
-watch(showSource, (val) => {
-  try {
-    localStorage.setItem(SOURCE_KEY, val ? '1' : '0')
-  } catch {}
-})
+const triggerOpts = [
+  { key: 'click', label: '🖱️ 单击' },
+  { key: 'longpress', label: '👆 长按' },
+  { key: 'hover', label: '✦ 悬停' },
+] as const
 
 watch(style, (val) => {
   try {
@@ -202,15 +198,6 @@ function onClearRecent() {
         </div>
         <div class="result-actions">
           <StyleSwitcher v-model="style" />
-          <button
-            type="button"
-            class="source-toggle"
-            :class="{ active: showSource }"
-            :title="showSource ? '隐藏名称来源' : '显示名称来源'"
-            @click="showSource = !showSource"
-          >
-            🏷️ 来源
-          </button>
           <button v-if="fromCache" class="refresh-btn" @click="refresh">
             🔄 刷新
           </button>
@@ -220,11 +207,24 @@ function onClearRecent() {
         <div class="stat"><b>{{ total }}</b><span>分组条目</span></div>
         <div class="stat"><b>{{ uniqueTotal }}</b><span>去重数量</span></div>
       </div>
+      <div class="tip-triggers">
+        <span class="tip-triggers-label">详情触发：</span>
+        <button
+          v-for="opt in triggerOpts"
+          :key="opt.key"
+          type="button"
+          class="tip-trigger-btn"
+          :class="{ active: tip.triggers.value[opt.key] }"
+          @click="tip.triggers.value[opt.key] = !tip.triggers.value[opt.key]"
+        >
+          {{ opt.label }}
+        </button>
+      </div>
       <component
         :is="styleComp"
         :categories="data.categories || []"
         :line="line"
-        :show-source="showSource"
+        :tip-bind="tip.handlers"
       />
     </section>
 
@@ -233,5 +233,20 @@ function onClearRecent() {
       :target="resultRef"
       :filename="`inventory-${role}`"
     />
+
+    <Teleport to="body">
+      <div
+        v-if="tip.visible.value && tip.item.value"
+        class="item-tip"
+        data-item-tip
+        :style="{ top: tip.pos.value.top + 'px', left: tip.pos.value.left + 'px' }"
+      >
+        <div class="item-tip-title">{{ tip.item.value.name }}</div>
+        <div v-for="l in tip.lines.value" :key="l.k" class="item-tip-row">
+          <span class="item-tip-k">{{ l.k }}</span>
+          <span class="item-tip-v">{{ l.v }}</span>
+        </div>
+      </div>
+    </Teleport>
   </div>
 </template>

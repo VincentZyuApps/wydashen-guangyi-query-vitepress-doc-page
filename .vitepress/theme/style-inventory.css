@@ -273,44 +273,90 @@
   color: rgba(255, 255, 255, 0.65);
 }
 
-/* ===== 名称来源标记 + 来源开关 ===== */
-.source-toggle {
+/* ===== 详情触发开关行 ===== */
+.tip-triggers {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 4px 0 14px;
+}
+.tip-triggers-label {
+  font-size: 12px;
+  color: var(--vp-c-text-3, #999);
+}
+.tip-trigger-btn {
   border: 1px solid var(--vp-c-divider);
   background: var(--vp-c-bg);
   color: var(--vp-c-text-2);
   border-radius: 8px;
-  padding: 4px 10px;
+  padding: 3px 10px;
   font-size: 12px;
   cursor: pointer;
   transition: all 0.15s ease;
 }
-.source-toggle:hover {
+.tip-trigger-btn:hover {
   border-color: var(--vp-c-brand-1);
   color: var(--vp-c-brand-1);
 }
-.source-toggle.active {
+.tip-trigger-btn.active {
   background: var(--vp-c-brand-1);
   border-color: var(--vp-c-brand-1);
   color: #fff;
 }
-.item-source,
-.inv-lxgw-source,
-.inv-ap-source {
-  display: inline-block;
-  margin-top: 2px;
-  padding: 0 5px;
-  font-size: 10px;
+
+/* ===== 原始 id 外显（灰色等宽，区别于真名） ===== */
+.item-name.is-id,
+.inv-lxgw-name.is-id,
+.inv-ap-name.is-id {
+  color: var(--vp-c-text-3, #999);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-weight: 400;
+  font-size: 11px;
+  word-break: break-all;
+}
+
+/* 卡片禁用长按选中/系统菜单 */
+.inventory-item,
+.inv-lxgw-card,
+.inv-ap-card {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* ===== 详情气泡（Teleport 到 body，fixed 定位） ===== */
+.item-tip {
+  position: fixed;
+  z-index: 9999;
+  width: 280px;
+  max-width: calc(100vw - 16px);
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(17, 20, 34, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  color: #fff;
+  font-size: 12px;
   line-height: 1.5;
-  border-radius: 4px;
-  opacity: 0.85;
-  white-space: nowrap;
+  pointer-events: none;
 }
-.item-source,
-.inv-lxgw-source {
-  background: var(--vp-c-default-soft, rgba(127, 127, 127, 0.15));
-  color: var(--vp-c-text-2);
+.item-tip-title {
+  font-weight: 700;
+  font-size: 13px;
+  margin-bottom: 6px;
+  word-break: break-all;
 }
-.inv-ap-source {
-  background: rgba(255, 255, 255, 0.16);
-  color: rgba(255, 255, 255, 0.9);
+.item-tip-row {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+}
+.item-tip-k {
+  flex: 0 0 auto;
+  color: rgba(255, 255, 255, 0.55);
+}
+.item-tip-v {
+  flex: 1 1 auto;
+  word-break: break-all;
 }
