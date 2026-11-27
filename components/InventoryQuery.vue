@@ -32,7 +32,7 @@ interface RecentInventoryEntry {
   response: InventoryResponse
 }
 
-const RECENT_KEY = 'wgd:recent:outfit:v1'
+const RECENT_KEY = 'wgd:recent:inventory:v1'
 const STYLE_KEY = 'wgd:inventory:style'
 
 const savedStyle = (typeof localStorage !== 'undefined' ? localStorage.getItem(STYLE_KEY) : null) as InventoryStyle | null

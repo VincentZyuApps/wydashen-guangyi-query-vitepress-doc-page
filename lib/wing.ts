@@ -243,9 +243,9 @@ export function assetUrl(path: string): string {
   return `${RAW}/${path}`
 }
 
-const K_WING = 'wgd:wing:v1'
-const K_SPIRIT = 'wgd:spirit:v1'
-const K_XMLFILE = 'wgd:xmlfile:v1'
+const K_WING = 'wgd:guangyi:wing:v1'
+const K_SPIRIT = 'wgd:guangyi:spirit:v1'
+const K_XMLFILE = 'wgd:guangyi:xmlfile:v1'
 const XML_TTL = 30 * 60 * 1000
 
 function lsGet<T>(k: string): T | null {

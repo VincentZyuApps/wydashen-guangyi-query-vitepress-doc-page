@@ -28,7 +28,7 @@ import GuangyiVitepress from './guangyi/GuangyiVitepress.vue'
 import GuangyiLxgw from './guangyi/GuangyiLxgw.vue'
 import GuangyiApple from './guangyi/GuangyiApple.vue'
 
-interface RecentLightEntry {
+interface RecentGuangyiEntry {
   id: string
   line: Line
   savedAt: number
@@ -37,7 +37,7 @@ interface RecentLightEntry {
   wings: WingData[]
 }
 
-const RECENT_KEY = 'wgd:recent:light:v1'
+const RECENT_KEY = 'wgd:recent:guangyi:v1'
 
 const roleId = ref('')
 const line = ref<Line>('direct')
@@ -46,14 +46,14 @@ const error = ref('')
 const role = ref('')
 const apiWings = ref<WingData[]>([])
 const resultRef = ref<HTMLElement | null>(null)
-const recent = ref<RecentLightEntry[]>([])
+const recent = ref<RecentGuangyiEntry[]>([])
 const fromCache = ref(false)
 
 const wingData = ref<WingDataResult | null>(null)
 const dataLoading = ref(true)
 const dataDegraded = ref(false)
 
-const STYLE_KEY = 'wgd:style'
+const STYLE_KEY = 'wgd:guangyi:style'
 const savedStyle = localStorage.getItem(STYLE_KEY) as WingStyle | null
 const style = ref<WingStyle>(
   savedStyle === 'pptr' ? 'lxgw' : savedStyle || 'vitepress',
@@ -77,7 +77,7 @@ const styleComp = computed(() =>
 )
 
 onMounted(async () => {
-  recent.value = loadRecent<RecentLightEntry>(RECENT_KEY)
+  recent.value = loadRecent<RecentGuangyiEntry>(RECENT_KEY)
   try {
     wingData.value = await getWingData()
     dataDegraded.value = wingData.value.degraded
@@ -158,7 +158,7 @@ async function query() {
     apiWings.value = inner.wing_buffs as WingData[]
     fromCache.value = false
     const collected = apiWings.value.filter((w) => w.collected).length
-    recent.value = pushRecent<RecentLightEntry>(RECENT_KEY, recent.value, {
+    recent.value = pushRecent<RecentGuangyiEntry>(RECENT_KEY, recent.value, {
       id: role.value,
       line: line.value,
       savedAt: Date.now(),
@@ -195,7 +195,7 @@ function refresh() {
 }
 
 function onRemoveRecent(id: string) {
-  recent.value = removeRecent<RecentLightEntry>(RECENT_KEY, recent.value, id)
+  recent.value = removeRecent<RecentGuangyiEntry>(RECENT_KEY, recent.value, id)
 }
 
 function onClearRecent() {
