@@ -19,13 +19,12 @@ curl "https://cf-guangyi.vincentzyu233.cn/checkHealth"
 {
   "status": "ok",
   "code": 200,
-  "version": "0.5.0",
-  "timestamp": "2026-11-27T10:00:00",
-  "cbg": { "source_order": ["dashen"], "logged_in": true }
+  "version": "0.6.1",
+  "timestamp": "2026-11-27T10:00:00"
 }
 ```
 
-> `cbg.source_order` 为当前藏宝阁会话来源优先级（`dashen`=抓大神、`browser`=浏览器桥接）；`logged_in` 为 `true/false/null`（未知）。
+> 仅用于存活探活，**不暴露**任何藏宝阁/Token 内部状态；详细状态见管理端 `/checkStatus`（局域网）。
 
 ## `GET /queryGuangyi?id=<短ID>`
 
