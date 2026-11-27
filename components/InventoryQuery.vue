@@ -235,18 +235,29 @@ function onClearRecent() {
     />
 
     <Teleport to="body">
-      <div
-        v-if="tip.visible.value && tip.item.value"
-        class="item-tip"
-        data-item-tip
-        :style="{ top: tip.pos.value.top + 'px', left: tip.pos.value.left + 'px' }"
-      >
-        <div class="item-tip-title">{{ tip.item.value.name }}</div>
-        <div v-for="l in tip.lines.value" :key="l.k" class="item-tip-row">
-          <span class="item-tip-k">{{ l.k }}</span>
-          <span class="item-tip-v">{{ l.v }}</span>
+      <Transition name="tip-fade">
+        <div
+          v-if="tip.visible.value && tip.item.value"
+          :class="['item-tip', `item-tip-${style}`]"
+          data-item-tip
+          :style="{
+            top: tip.pos.value.top + 'px',
+            left: tip.pos.value.left + 'px',
+            '--tip-accent': tip.accent.value,
+          }"
+        >
+          <div class="item-tip-head">
+            <span class="item-tip-title">{{ tip.item.value.name }}</span>
+            <span v-if="tip.sourceLabel.value" class="item-tip-badge">
+              {{ tip.sourceLabel.value }}
+            </span>
+          </div>
+          <div v-for="l in tip.lines.value" :key="l.k" class="item-tip-row">
+            <span class="item-tip-k">{{ l.k }}</span>
+            <span :class="['item-tip-v', { 'is-mono': l.k === '原始ID' }]">{{ l.v }}</span>
+          </div>
         </div>
-      </div>
+      </Transition>
     </Teleport>
   </div>
 </template>

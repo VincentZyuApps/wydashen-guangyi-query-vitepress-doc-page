@@ -45,17 +45,29 @@ function saveTriggers(t: TipTrigger): void {
   }
 }
 
+/** 由字符串稳定映射出一个色相（同一物品永远同色）。 */
+export function hashHue(value: string): number {
+  let h = 2166136261
+  for (let i = 0; i < value.length; i += 1) {
+    h ^= value.charCodeAt(i)
+    h = Math.imul(h, 16777619)
+  }
+  return Math.abs(h) % 360
+}
+
 export function buildTipLines(item: InventoryItem): TipLine[] {
   const lines: TipLine[] = []
-  const src = item.nameSource ? NAME_SOURCE_LABELS[item.nameSource] || item.nameSource : ''
-  lines.push({ k: '显示名', v: src ? `${item.name}（${src}）` : item.name })
+  // 标题已展示名字，这里不再重复「显示名」；来源交由徽章展示
   if (item.nameCbg && item.nameCbg !== item.name) {
     lines.push({ k: 'CBG名', v: item.nameCbg })
   }
   if (item.nameSh && item.nameSh !== item.name) {
     lines.push({ k: '手工库名', v: item.nameSh })
   }
-  lines.push({ k: '原始ID', v: item.id })
+  // 名字本身就是原始 id 时，不重复展示
+  if (item.id !== item.name) {
+    lines.push({ k: '原始ID', v: item.id })
+  }
   if (item.season) lines.push({ k: '季节', v: item.season })
   if (item.category) lines.push({ k: '分类', v: item.category })
   return lines
@@ -78,6 +90,16 @@ export function useItemTip() {
   watch(triggers, (t) => saveTriggers(t), { deep: true })
 
   const lines = computed<TipLine[]>(() => (item.value ? buildTipLines(item.value) : []))
+  const sourceLabel = computed(() => {
+    const s = item.value?.nameSource
+    return s ? NAME_SOURCE_LABELS[s] || s : ''
+  })
+  // Apple 风格的光团颜色：按物品 id 稳定 hash，同一物品永远同色
+  const accent = computed(() => {
+    const key = item.value?.id
+    if (!key) return 'hsla(220, 75%, 62%, 0.5)'
+    return `hsla(${hashHue(key)}, 75%, 62%, 0.45)`
+  })
 
   function place(el: Element): void {
     const r = el.getBoundingClientRect()
@@ -183,5 +205,5 @@ export function useItemTip() {
     clearTimeout(lpTimer)
   })
 
-  return { triggers, visible, item, pos, lines, handlers, hide }
+  return { triggers, visible, item, pos, lines, sourceLabel, accent, handlers, hide }
 }

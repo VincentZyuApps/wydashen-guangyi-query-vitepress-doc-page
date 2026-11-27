@@ -326,6 +326,7 @@
 }
 
 /* ===== 详情气泡（Teleport 到 body，fixed 定位） ===== */
+/* 基础：只留布局与兜底配色，三种风格各自覆盖 */
 .item-tip {
   position: fixed;
   z-index: 9999;
@@ -333,19 +334,32 @@
   max-width: calc(100vw - 16px);
   padding: 10px 12px;
   border-radius: 10px;
-  background: rgba(17, 20, 34, 0.96);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
-  color: #fff;
   font-size: 12px;
   line-height: 1.5;
   pointer-events: none;
+  color: #fff;
+  background: rgba(17, 20, 34, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+.item-tip-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
 }
 .item-tip-title {
   font-weight: 700;
   font-size: 13px;
-  margin-bottom: 6px;
   word-break: break-all;
+}
+.item-tip-badge {
+  flex: 0 0 auto;
+  font-size: 10px;
+  line-height: 1.6;
+  padding: 0 7px;
+  border-radius: 999px;
+  white-space: nowrap;
 }
 .item-tip-row {
   display: flex;
@@ -359,4 +373,87 @@
 .item-tip-v {
   flex: 1 1 auto;
   word-break: break-all;
+}
+.item-tip-v.is-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  opacity: 0.85;
+}
+
+/* A. VitePress 风格：随亮/暗自动，红色左条 */
+.item-tip-vitepress {
+  background: var(--vp-c-bg-elv, var(--vp-c-bg-soft));
+  border: 1px solid var(--vp-c-divider);
+  border-left: 3px solid var(--vp-c-brand-1);
+  color: var(--vp-c-text-1);
+  border-radius: 12px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.14);
+}
+.item-tip-vitepress .item-tip-k {
+  color: var(--vp-c-text-3);
+}
+.item-tip-vitepress .item-tip-badge {
+  background: var(--vp-c-brand-soft);
+  color: var(--vp-c-brand-1);
+}
+
+/* B. LXGW 风格：纯色（无渐变）+ 霞鹜文楷 + 金色 */
+.item-tip-lxgw {
+  font-family: 'LXGW WenKai', 'PingFang SC', sans-serif;
+  background: #6e64c6;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #fff;
+  border-radius: 14px;
+  backdrop-filter: blur(10px) saturate(140%);
+  box-shadow: 0 16px 40px rgba(102, 126, 234, 0.35);
+}
+.item-tip-lxgw .item-tip-title {
+  color: #ffd36e;
+  font-weight: 800;
+  font-size: 14px;
+}
+.item-tip-lxgw .item-tip-k {
+  color: rgba(255, 255, 255, 0.62);
+}
+.item-tip-lxgw .item-tip-badge {
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffd36e;
+  border: 1px solid rgba(255, 211, 110, 0.45);
+}
+
+/* C. Apple 风格：极光磨砂 + 苹方 + 单个光团(颜色按名字 hash) */
+.item-tip-apple {
+  font-family: 'PingFang SC', '苹方-简', 'HarmonyOS Sans', -apple-system,
+    BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+  color: #fff;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background:
+    radial-gradient(200px 130px at 50% 0%, var(--tip-accent, hsla(220, 75%, 62%, 0.45)), transparent 70%),
+    linear-gradient(135deg, rgba(15, 23, 42, 0.94), rgba(30, 41, 59, 0.94));
+  backdrop-filter: blur(16px) saturate(160%);
+  box-shadow: 0 20px 48px rgba(2, 6, 23, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+.item-tip-apple .item-tip-title {
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+.item-tip-apple .item-tip-k {
+  color: rgba(255, 255, 255, 0.6);
+}
+.item-tip-apple .item-tip-badge {
+  background: rgba(255, 255, 255, 0.12);
+  color: #f5c542;
+  border: 1px solid rgba(245, 197, 66, 0.4);
+}
+
+/* 淡入淡出 */
+.tip-fade-enter-active,
+.tip-fade-leave-active {
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+.tip-fade-enter-from,
+.tip-fade-leave-to {
+  opacity: 0;
+  transform: translateY(4px) scale(0.97);
 }
