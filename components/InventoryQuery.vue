@@ -36,7 +36,7 @@ const RECENT_KEY = 'wgd:recent:inventory:v1'
 const STYLE_KEY = 'wgd:inventory:style'
 
 const savedStyle = (typeof localStorage !== 'undefined' ? localStorage.getItem(STYLE_KEY) : null) as InventoryStyle | null
-const style = ref<InventoryStyle>(savedStyle || 'vitepress')
+const style = ref<InventoryStyle>(savedStyle || 'lxgw')
 
 watch(style, (val) => {
   try {
