@@ -1,6 +1,6 @@
 import { defineConfig } from 'vitepress'
 
-const base = '/koishi-plugin-wydashen-guangyi-query/'
+const base = '/wydashen-guangyi-query-vitepress-doc-page/'
 
 // 构建戳（精确到分钟，北京时间）：20261127_1317
 // 用于图标 URL 的 ?timestamp=，每次部署自动变化以绕过 CDN/CF 旧缓存
@@ -40,7 +40,11 @@ export default defineConfig({
       { text: '🤖 Koishi插件', link: '/koishi-plugin' },
       {
         text: '🐙 GitHub',
-        link: 'https://github.com/VincentZyuApps/koishi-plugin-wydashen-guangyi-query',
+        link: 'https://github.com/VincentZyuApps/wydashen-guangyi-query-vitepress-doc-page',
+      },
+      {
+        text: '🔴 Gitee',
+        link: 'https://gitee.com/vincent-zyu/wydashen-guangyi-query-vitepress-doc-page',
       },
     ],
     sidebar: {

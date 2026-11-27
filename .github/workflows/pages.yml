@@ -2,7 +2,7 @@ name: Deploy VitePress
 
 on:
   push:
-    branches: [vitepress-page]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
