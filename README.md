@@ -6,7 +6,11 @@
 [![GitHub - Docs](https://img.shields.io/badge/GitHub-文档页面-181717?logo=github&style=for-the-badge)](https://github.com/VincentZyuApps/wydashen-guangyi-query-vitepress-doc-page)
 [![Gitee - Docs](https://img.shields.io/badge/Gitee-文档页面-C71D23?logo=gitee&style=for-the-badge)](https://gitee.com/vincent-zyu/wydashen-guangyi-query-vitepress-doc-page)
 
-![VitePress](https://img.shields.io/badge/VitePress-1.6-646cff) ![Vue](https://img.shields.io/badge/Vue-3.5-42b883) ![Node](https://img.shields.io/badge/Node-%3E%3D18-339933) ![html--to--image](https://img.shields.io/badge/html--to--image-1.11-2f6fed)
+![VitePress](https://img.shields.io/badge/VitePress-1.6-646cff?logo=vitepress&logoColor=white)
+![Vue](https://img.shields.io/badge/Vue-3.5-42b883?logo=vuedotjs&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178c6?logo=typescript&logoColor=white)
+![Node](https://img.shields.io/badge/Node-%3E%3D18-339933?logo=nodedotjs&logoColor=white)
+![html--to--image](https://img.shields.io/badge/html--to--image-1.11-2f6fed?logo=html5&logoColor=white)
 
 VitePress 交互式文档与数据可视化站点：光翼 / 藏宝阁衣柜在线查询 + 接口 API 文档，支持三种样式风格即时切换。
 
