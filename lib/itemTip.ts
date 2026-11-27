@@ -103,19 +103,21 @@ export function useItemTip() {
   }
 
   function handlers(it: InventoryItem) {
+    // 注意：v-on="对象" 语法要求 key 为「小写事件名」，Vue 会自动加 on 前缀。
+    // 若写成 onPointerenter，会被二次处理成 on:onPointerenter 而永不触发。
     return {
-      onPointerenter: (e: PointerEvent) => {
+      pointerenter: (e: PointerEvent) => {
         if (e.pointerType !== 'mouse' || !triggers.value.hover) return
         clearTimeout(hoverTimer)
         const el = e.currentTarget as Element
         hoverTimer = setTimeout(() => show(it, el), HOVER_DELAY_MS)
       },
-      onPointerleave: (e: PointerEvent) => {
+      pointerleave: (e: PointerEvent) => {
         if (e.pointerType !== 'mouse' || !triggers.value.hover) return
         clearTimeout(hoverTimer)
         if (!pinned.value) hide()
       },
-      onPointerdown: (e: PointerEvent) => {
+      pointerdown: (e: PointerEvent) => {
         lpFired = false
         if (!triggers.value.longpress) return
         clearTimeout(lpTimer)
@@ -128,13 +130,13 @@ export function useItemTip() {
           setTimeout(() => (suppressClick = false), 700)
         }, LONGPRESS_MS)
       },
-      onPointerup: () => clearTimeout(lpTimer),
-      onPointermove: (e: PointerEvent) => {
+      pointerup: () => clearTimeout(lpTimer),
+      pointermove: (e: PointerEvent) => {
         // 手指/鼠标在长按计时内明显移动，取消长按
         if (e.buttons && !lpFired) clearTimeout(lpTimer)
       },
-      onPointercancel: () => clearTimeout(lpTimer),
-      onClick: (e: MouseEvent) => {
+      pointercancel: () => clearTimeout(lpTimer),
+      click: (e: MouseEvent) => {
         if (suppressClick) {
           suppressClick = false
           return
@@ -147,7 +149,7 @@ export function useItemTip() {
         pinned.value = true
         show(it, e.currentTarget as Element)
       },
-      onContextmenu: (e: MouseEvent) => {
+      contextmenu: (e: MouseEvent) => {
         if (lpFired) e.preventDefault()
       },
     }
