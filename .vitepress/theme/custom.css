@@ -248,6 +248,32 @@
   font-size: 16px;
 }
 
+/* ===== Badge 徽章行排版 ===== */
+.badge-row {
+  display: flex !important;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 10px 0 !important;
+}
+
+.badge-row a {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none !important;
+  transition: opacity 0.2s;
+}
+
+.badge-row a:hover {
+  opacity: 0.85;
+}
+
+.badge-row img {
+  display: block;
+  margin: 0 !important;
+}
+
+
 .inventory-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
