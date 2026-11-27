@@ -75,41 +75,54 @@
 
 .inv-lxgw-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
-  gap: 10px;
+  grid-template-columns: repeat(auto-fill, minmax(136px, 1fr));
+  gap: 12px;
 }
 .inv-lxgw-card {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
-  padding: 10px 8px;
+  justify-content: flex-start;
+  gap: 8px;
+  padding: 12px 8px 10px;
   background: rgba(255, 255, 255, 0.14);
   border: 1.5px solid rgba(255, 255, 255, 0.28);
   border-radius: 12px;
   backdrop-filter: blur(6px);
   text-align: center;
   transition: transform 0.18s ease, background 0.18s ease;
+  min-height: 124px;
 }
 .inv-lxgw-card:hover {
   transform: translateY(-2px);
   background: rgba(255, 255, 255, 0.22);
 }
 .inv-lxgw-icon {
-  width: 52px;
-  height: 52px;
+  width: 64px;
+  height: 64px;
   object-fit: contain;
-  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.25));
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.28));
+  flex-shrink: 0;
 }
 .inv-lxgw-name {
   font-size: 13px;
   font-weight: 700;
   color: #fff;
-  line-height: 1.2;
+  line-height: 1.35;
+  white-space: normal;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .inv-lxgw-season {
   font-size: 11px;
   color: #ffd36e;
+  line-height: 1.2;
+  margin-top: auto;
 }
 
 /* 3. 🍎 Apple 极光磨砂风格覆盖 */
