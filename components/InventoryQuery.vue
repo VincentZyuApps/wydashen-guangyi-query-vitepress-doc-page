@@ -88,7 +88,7 @@ async function query() {
   data.value = null
   role.value = ''
   if (!UUID_RE.test(id)) {
-    error.value = '请输入正确的角色原 ID（UUID），暂不支持短 ID'
+    error.value = '请输入正确的角色原 ID（长UUID），暂不支持短 ID'
     return
   }
   loading.value = true
@@ -154,7 +154,7 @@ function onClearRecent() {
       <input
         v-model="uuid"
         type="text"
-        placeholder="输入角色原 ID（UUID），例如 37ec67d8-…"
+        placeholder="输入角色原 ID（长UUID），例如 37ec67d8-…"
         @keyup.enter="query"
       />
       <LineSwitch v-model="line" />
