@@ -1,0 +1,185 @@
+// 衣柜物品详情气泡：单击 / 长按 / 悬停 三种触发，状态可开关并持久化。
+import { computed, onBeforeUnmount, ref, watch } from 'vue'
+import { NAME_SOURCE_LABELS, type InventoryItem } from '../components/api'
+
+export interface TipTrigger {
+  click: boolean
+  longpress: boolean
+  hover: boolean
+}
+
+export interface TipLine {
+  k: string
+  v: string
+}
+
+export type TipBind = (item: InventoryItem) => Record<string, (e: Event) => void>
+
+const TRIGGER_KEY = 'wgd:inventory:triggers'
+const LONGPRESS_MS = 500
+const HOVER_DELAY_MS = 120
+const TIP_WIDTH = 280
+const TIP_HEIGHT = 190
+
+function loadTriggers(): TipTrigger {
+  const def: TipTrigger = { click: true, longpress: true, hover: true }
+  try {
+    const raw = localStorage.getItem(TRIGGER_KEY)
+    if (!raw) return def
+    const o = JSON.parse(raw)
+    return {
+      click: o.click !== false,
+      longpress: o.longpress !== false,
+      hover: o.hover !== false,
+    }
+  } catch {
+    return def
+  }
+}
+
+function saveTriggers(t: TipTrigger): void {
+  try {
+    localStorage.setItem(TRIGGER_KEY, JSON.stringify(t))
+  } catch {
+    /* ignore */
+  }
+}
+
+export function buildTipLines(item: InventoryItem): TipLine[] {
+  const lines: TipLine[] = []
+  const src = item.nameSource ? NAME_SOURCE_LABELS[item.nameSource] || item.nameSource : ''
+  lines.push({ k: '显示名', v: src ? `${item.name}（${src}）` : item.name })
+  if (item.nameCbg && item.nameCbg !== item.name) {
+    lines.push({ k: 'CBG名', v: item.nameCbg })
+  }
+  if (item.nameSh && item.nameSh !== item.name) {
+    lines.push({ k: '手工库名', v: item.nameSh })
+  }
+  lines.push({ k: '原始ID', v: item.id })
+  if (item.season) lines.push({ k: '季节', v: item.season })
+  if (item.category) lines.push({ k: '分类', v: item.category })
+  return lines
+}
+
+export function useItemTip() {
+  const triggers = ref<TipTrigger>(
+    typeof window !== 'undefined' ? loadTriggers() : { click: true, longpress: true, hover: true },
+  )
+  const visible = ref(false)
+  const item = ref<InventoryItem | null>(null)
+  const pos = ref({ top: 0, left: 0 })
+  const pinned = ref(false)
+
+  let hoverTimer: ReturnType<typeof setTimeout> | undefined
+  let lpTimer: ReturnType<typeof setTimeout> | undefined
+  let suppressClick = false
+  let lpFired = false
+
+  watch(triggers, (t) => saveTriggers(t), { deep: true })
+
+  const lines = computed<TipLine[]>(() => (item.value ? buildTipLines(item.value) : []))
+
+  function place(el: Element): void {
+    const r = el.getBoundingClientRect()
+    const vw = window.innerWidth
+    const vh = window.innerHeight
+    let left = r.left + r.width / 2 - TIP_WIDTH / 2
+    left = Math.max(8, Math.min(left, vw - TIP_WIDTH - 8))
+    let top = r.bottom + 8
+    if (top + TIP_HEIGHT > vh) top = Math.max(8, r.top - 8 - TIP_HEIGHT)
+    pos.value = { top, left }
+  }
+
+  function show(target: InventoryItem, el: Element): void {
+    item.value = target
+    place(el)
+    visible.value = true
+  }
+
+  function hide(): void {
+    visible.value = false
+    pinned.value = false
+    item.value = null
+  }
+
+  function handlers(it: InventoryItem) {
+    return {
+      onPointerenter: (e: PointerEvent) => {
+        if (e.pointerType !== 'mouse' || !triggers.value.hover) return
+        clearTimeout(hoverTimer)
+        const el = e.currentTarget as Element
+        hoverTimer = setTimeout(() => show(it, el), HOVER_DELAY_MS)
+      },
+      onPointerleave: (e: PointerEvent) => {
+        if (e.pointerType !== 'mouse' || !triggers.value.hover) return
+        clearTimeout(hoverTimer)
+        if (!pinned.value) hide()
+      },
+      onPointerdown: (e: PointerEvent) => {
+        lpFired = false
+        if (!triggers.value.longpress) return
+        clearTimeout(lpTimer)
+        const el = e.currentTarget as Element
+        lpTimer = setTimeout(() => {
+          lpFired = true
+          suppressClick = true
+          pinned.value = true
+          show(it, el)
+          setTimeout(() => (suppressClick = false), 700)
+        }, LONGPRESS_MS)
+      },
+      onPointerup: () => clearTimeout(lpTimer),
+      onPointermove: (e: PointerEvent) => {
+        // 手指/鼠标在长按计时内明显移动，取消长按
+        if (e.buttons && !lpFired) clearTimeout(lpTimer)
+      },
+      onPointercancel: () => clearTimeout(lpTimer),
+      onClick: (e: MouseEvent) => {
+        if (suppressClick) {
+          suppressClick = false
+          return
+        }
+        if (!triggers.value.click) return
+        if (pinned.value && item.value?.id === it.id) {
+          hide()
+          return
+        }
+        pinned.value = true
+        show(it, e.currentTarget as Element)
+      },
+      onContextmenu: (e: MouseEvent) => {
+        if (lpFired) e.preventDefault()
+      },
+    }
+  }
+
+  function onDocPointer(e: Event): void {
+    const t = e.target as HTMLElement | null
+    if (!t) return
+    if (t.closest('[data-item-tip]') || t.closest('[data-tip-card]')) return
+    if (pinned.value) hide()
+  }
+  function onKey(e: KeyboardEvent): void {
+    if (e.key === 'Escape') hide()
+  }
+  function onScroll(): void {
+    if (visible.value) hide()
+  }
+
+  if (typeof window !== 'undefined') {
+    document.addEventListener('pointerdown', onDocPointer, true)
+    window.addEventListener('keydown', onKey)
+    window.addEventListener('scroll', onScroll, true)
+  }
+
+  onBeforeUnmount(() => {
+    if (typeof window === 'undefined') return
+    document.removeEventListener('pointerdown', onDocPointer, true)
+    window.removeEventListener('keydown', onKey)
+    window.removeEventListener('scroll', onScroll, true)
+    clearTimeout(hoverTimer)
+    clearTimeout(lpTimer)
+  })
+
+  return { triggers, visible, item, pos, lines, handlers, hide }
+}

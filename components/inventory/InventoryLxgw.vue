@@ -1,10 +1,11 @@
 <script setup lang="ts">
-import { iconUrl, NAME_SOURCE_LABELS, type Line, type InventoryCategory } from '../api'
+import { iconUrl, type Line, type InventoryCategory } from '../api'
+import type { TipBind } from '../../lib/itemTip'
 
 defineProps<{
   categories: InventoryCategory[]
   line: Line
-  showSource?: boolean
+  tipBind: TipBind
 }>()
 </script>
 
@@ -25,6 +26,8 @@ defineProps<{
           v-for="item in category.items"
           :key="item.id"
           class="inv-lxgw-card"
+          data-tip-card
+          v-on="tipBind(item)"
         >
           <img
             v-if="item.icon"
@@ -34,11 +37,8 @@ defineProps<{
             loading="lazy"
             class="inv-lxgw-icon"
           />
-          <span class="inv-lxgw-name">{{ item.name }}</span>
+          <span :class="['inv-lxgw-name', { 'is-id': item.nameSource === 'id' }]">{{ item.name }}</span>
           <span v-if="item.season" class="inv-lxgw-season">{{ item.season }}</span>
-          <span v-if="showSource && item.nameSource" class="inv-lxgw-source">
-            {{ NAME_SOURCE_LABELS[item.nameSource] || item.nameSource }}
-          </span>
         </div>
       </div>
     </div>
