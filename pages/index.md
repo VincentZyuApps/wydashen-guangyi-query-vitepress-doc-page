@@ -13,11 +13,11 @@ hero:
       text: 👗 衣柜查询
       link: /docs/inventory
     - theme: alt
-      text: 📖 API 文档
-      link: /docs/api
-    - theme: alt
       text: 🆔 获取国服玩家ID教程
       link: /docs/tutorial
+    - theme: alt
+      text: 📖 API 文档
+      link: /docs/api
     - theme: alt
       text: 🤖 Koishi插件
       link: /docs/koishi-plugin
