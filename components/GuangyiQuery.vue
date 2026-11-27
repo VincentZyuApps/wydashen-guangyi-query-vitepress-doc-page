@@ -56,7 +56,7 @@ const dataDegraded = ref(false)
 const STYLE_KEY = 'wgd:guangyi:style'
 const savedStyle = localStorage.getItem(STYLE_KEY) as WingStyle | null
 const style = ref<WingStyle>(
-  savedStyle === 'pptr' ? 'lxgw' : savedStyle || 'vitepress',
+  savedStyle === 'pptr' ? 'lxgw' : savedStyle || 'lxgw',
 )
 watch(style, (v) => {
   try {
