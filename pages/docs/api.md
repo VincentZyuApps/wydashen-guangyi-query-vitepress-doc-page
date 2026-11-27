@@ -55,7 +55,7 @@ curl "https://cf-guangyi.vincentzyu233.cn/queryGuangyi?id=100000001"
 
 > 原始响应中 `data.result` 是 JSON 字符串，需要再 `JSON.parse` 一次才能得到上面的对象。
 
-## `GET /queryCbgInv?id=<UUID>`
+## `GET /queryCbgInv?id=<长UUID>`
 
 ```bash
 curl "https://cf-guangyi.vincentzyu233.cn/queryCbgInv?id=123e4567-e89b-12d3-a456-426614174000"
