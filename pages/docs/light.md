@@ -1,18 +1,20 @@
 ---
-title: 光翼查询
+title: 光翼查询（页面跳转中）
 aside: false
 outline: false
-class: query-page
 ---
 
-# 光翼查询
+# 正在跳转到光翼查询...
 
-输入角色**短 ID**，查询光翼收集情况。支持国内直连 / CF 两条线路。
+页面已更名为**光翼查询**。如果没有自动跳转，请点击 [前往光翼查询](/docs/guangyi)。
 
 <script setup>
-import LightQuery from '../../components/LightQuery.vue'
-</script>
+import { onMounted } from 'vue'
 
-<ClientOnly>
-  <LightQuery />
-</ClientOnly>
+onMounted(() => {
+  if (typeof window !== 'undefined') {
+    const target = window.location.pathname.replace(/\/docs\/light(\.html)?/, '/docs/guangyi$1')
+    window.location.replace(target)
+  }
+})
+</script>

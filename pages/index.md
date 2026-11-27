@@ -8,7 +8,7 @@ hero:
   actions:
     - theme: brand
       text: 🪽 光翼查询
-      link: /docs/light
+      link: /docs/guangyi
     - theme: alt
       text: 👗 衣柜查询
       link: /docs/inventory

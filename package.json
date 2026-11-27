@@ -1,7 +1,7 @@
 {
   "name": "wydashen-guangyi-query-vitepress-doc-page",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.3.0",
   "type": "module",
   "packageManager": "yarn@4.5.3",
   "scripts": {
@@ -10,7 +10,7 @@
     "preview": "vitepress preview . --port 61127"
   },
   "dependencies": {
-    "@fontsource/noto-sans-sc": "^5.3.1",
+    "@luzixu/harmonyos-sans": "^0.1.2",
     "html-to-image": "^1.11.13",
     "lxgw-wenkai-webfont": "^1.7.0",
     "vue": "^3.5.13"

@@ -34,7 +34,7 @@ export default defineConfig({
       alt: 'VitePress',
     },
     nav: [
-      { text: '🪽 光翼查询', link: '/docs/light' },
+      { text: '🪽 光翼查询', link: '/docs/guangyi' },
       { text: '👗 衣柜查询', link: '/docs/inventory' },
       { text: '🆔 获取国服玩家ID教程', link: '/docs/tutorial' },
       { text: '📖 API 文档', link: '/docs/api' },
@@ -53,7 +53,7 @@ export default defineConfig({
         {
           text: '🛠️ 在线查询工具',
           items: [
-            { text: '🪽 光翼查询', link: '/docs/light' },
+            { text: '🪽 光翼查询', link: '/docs/guangyi' },
             { text: '👗 衣柜查询', link: '/docs/inventory' },
             { text: '🆔 游戏 ID 获取教程', link: '/docs/tutorial' },
           ],
