@@ -19,7 +19,7 @@ const buildStamp = new Intl.DateTimeFormat('sv-SE', {
 
 export default defineConfig({
   srcDir: './pages',
-  title: '网易大神光翼 / 藏宝阁',
+  title: '网易大神光翼与藏宝阁',
   description: '光翼与藏宝阁衣柜在线查询、API 文档',
   lang: 'zh-CN',
   base,
