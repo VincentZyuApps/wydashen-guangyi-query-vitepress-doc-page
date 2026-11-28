@@ -247,14 +247,21 @@ function onClearRecent() {
           }"
         >
           <div class="item-tip-head">
-            <span class="item-tip-title">{{ tip.item.value.name }}</span>
+            <span
+              :class="['item-tip-title', { 'is-id': tip.item.value.nameSource === 'id' }]"
+            >{{ tip.item.value.name }}</span>
             <span v-if="tip.sourceLabel.value" class="item-tip-badge">
               {{ tip.sourceLabel.value }}
             </span>
           </div>
           <div v-for="l in tip.lines.value" :key="l.k" class="item-tip-row">
             <span class="item-tip-k">{{ l.k }}</span>
-            <span :class="['item-tip-v', { 'is-mono': l.k === '原始ID' }]">{{ l.v }}</span>
+            <span
+              :class="[
+                'item-tip-v',
+                { 'is-mono': l.k === '原始ID', 'is-empty': l.empty },
+              ]"
+            >{{ l.v }}</span>
           </div>
         </div>
       </Transition>

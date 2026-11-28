@@ -11,6 +11,7 @@ export interface TipTrigger {
 export interface TipLine {
   k: string
   v: string
+  empty?: boolean
 }
 
 export type TipBind = (item: InventoryItem) => Record<string, (e: Event) => void>
@@ -55,21 +56,23 @@ export function hashHue(value: string): number {
   return Math.abs(h) % 360
 }
 
+/** 字段缺失时的占位（长横杠） */
+const DASH = '—'
+
 export function buildTipLines(item: InventoryItem): TipLine[] {
   const lines: TipLine[] = []
-  // 标题已展示名字，这里不再重复「显示名」；来源交由徽章展示
+
+  // 保留：当前不可达（nameCbg 有值时 name 已等于它），留作将来调整取名优先级时使用
   if (item.nameCbg && item.nameCbg !== item.name) {
     lines.push({ k: 'CBG名', v: item.nameCbg })
   }
-  if (item.nameSh && item.nameSh !== item.name) {
-    lines.push({ k: '手工库名', v: item.nameSh })
-  }
-  // 名字本身就是原始 id 时，不重复展示
-  if (item.id !== item.name) {
-    lines.push({ k: '原始ID', v: item.id })
-  }
-  if (item.season) lines.push({ k: '季节', v: item.season })
-  if (item.category) lines.push({ k: '分类', v: item.category })
+
+  // 固定 4 行：有值显示真值（允许与标题重复），缺失显示灰色占位
+  lines.push({ k: '手工库名', v: item.nameSh || DASH, empty: !item.nameSh })
+  lines.push({ k: '原始ID', v: item.id || DASH, empty: !item.id })
+  lines.push({ k: '季节', v: item.season || DASH, empty: !item.season })
+  lines.push({ k: '分类', v: item.category || DASH, empty: !item.category })
+
   return lines
 }
 
