@@ -306,10 +306,24 @@
 }
 
 /* ===== 原始 id 外显（灰色等宽，区别于真名） ===== */
-.item-name.is-id,
-.inv-lxgw-name.is-id,
+.item-name.is-id {
+  color: var(--vp-c-text-2);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-weight: 400;
+  font-size: 11px;
+  word-break: break-all;
+}
+/* 紫色渐变卡片上深灰几乎不可读，改用高不透明度白字 */
+.inv-lxgw-name.is-id {
+  color: rgba(255, 255, 255, 0.82);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-weight: 400;
+  font-size: 11px;
+  word-break: break-all;
+}
+/* 极光深底同理 */
 .inv-ap-name.is-id {
-  color: var(--vp-c-text-3, #999);
+  color: rgba(255, 255, 255, 0.8);
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-weight: 400;
   font-size: 11px;
@@ -391,13 +405,16 @@
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 11.5px;
   font-weight: 500;
-  opacity: 0.72;
+  opacity: 0.9;
+  color: var(--vp-c-text-2);
 }
 .item-tip-lxgw .item-tip-title.is-id {
-  color: rgba(255, 255, 255, 0.8);
+  color: rgba(255, 255, 255, 0.95);
+  opacity: 1;
 }
 .item-tip-apple .item-tip-title.is-id {
-  color: rgba(255, 255, 255, 0.85);
+  color: rgba(255, 255, 255, 0.92);
+  opacity: 1;
 }
 
 /* A. VitePress 风格：随亮/暗自动，红色左条 */
