@@ -215,7 +215,7 @@ function onClearRecent() {
       />
       <LineSwitch v-model="line" />
       <button class="query-btn" :disabled="loading" @click="query">
-        {{ loading ? '查询中…' : '查询' }}
+        <span v-if="loading" class="loading-spinner" aria-hidden="true"></span>{{ loading ? '查询中…' : '查询' }}
       </button>
     </div>
 
@@ -227,13 +227,13 @@ function onClearRecent() {
       @clear="onClearRecent"
     />
 
-    <p v-if="dataLoading" class="result-sub">⏳ 正在加载光翼映射表…</p>
+    <p v-if="dataLoading" class="result-sub loading-hint" role="status" aria-live="polite"><span class="loading-spinner" aria-hidden="true"></span>正在加载光翼映射表…</p>
     <p v-else-if="dataDegraded" class="query-error">
       ⚠️ 光翼映射表加载失败，当前仅显示已收集项，分类/季节/先祖名暂不可用。
     </p>
 
     <p v-if="error" class="query-error">{{ error }}</p>
-    <p v-if="loading" class="result-sub">查询中，请稍候…</p>
+    <p v-if="loading" class="result-sub loading-hint" role="status" aria-live="polite"><span class="loading-spinner" aria-hidden="true"></span>查询中，请稍候…</p>
 
     <section
       v-if="hasResult"

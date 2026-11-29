@@ -168,7 +168,7 @@ function onClearRecent() {
       />
       <LineSwitch v-model="line" />
       <button class="query-btn" :disabled="loading" @click="query">
-        {{ loading ? '查询中…' : '查询' }}
+        <span v-if="loading" class="loading-spinner" aria-hidden="true"></span>{{ loading ? '查询中…' : '查询' }}
       </button>
     </div>
 
@@ -181,7 +181,7 @@ function onClearRecent() {
     />
 
     <p v-if="error" class="query-error">{{ error }}</p>
-    <p v-if="loading" class="result-sub">查询中，请稍候…</p>
+    <p v-if="loading" class="result-sub loading-hint" role="status" aria-live="polite"><span class="loading-spinner" aria-hidden="true"></span>查询中，请稍候…</p>
 
     <section
       v-if="data"
