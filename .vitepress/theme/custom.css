@@ -137,6 +137,10 @@
 }
 
 .query-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
   min-height: 40px;
   padding: 0 20px;
   border: 1px solid var(--vp-c-brand-1);
@@ -188,6 +192,42 @@
 .result-sub {
   color: var(--vp-c-text-2);
   font-size: 13px;
+}
+
+/* ===== 加载指示 ===== */
+.loading-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.loading-spinner {
+  flex: 0 0 auto;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--vp-c-divider);
+  border-top-color: var(--vp-c-brand-1);
+  border-radius: 50%;
+  animation: wgd-spin 0.8s linear infinite;
+}
+
+.query-btn .loading-spinner {
+  width: 13px;
+  height: 13px;
+  border-color: rgba(255, 255, 255, 0.35);
+  border-top-color: #fff;
+}
+
+@keyframes wgd-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loading-spinner {
+    animation-duration: 2.4s;
+  }
 }
 
 .result-stats {
