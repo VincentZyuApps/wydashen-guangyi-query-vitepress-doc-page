@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vitepress'
 
 const base = '/wydashen-guangyi-query-vitepress-doc-page/'
@@ -28,11 +29,7 @@ export default defineConfig({
     ['link', { rel: 'icon', type: 'image/svg+xml', sizes: 'any', href: `${base}favicon.svg?v=${buildStamp}` }],
   ],
   themeConfig: {
-    logo: {
-      light: '/logo-light.svg',
-      dark: '/logo-dark.svg',
-      alt: 'VitePress',
-    },
+    logo: '/favicon.svg',
     nav: [
       { text: '🪽 光翼查询', link: '/docs/guangyi' },
       { text: '👗 衣柜查询', link: '/docs/inventory' },
@@ -77,6 +74,14 @@ export default defineConfig({
     search: { provider: 'local' },
   },
   vite: {
+    resolve: {
+      alias: [
+        {
+          find: /^.*\/VPNavBarTitle\.vue$/,
+          replacement: fileURLToPath(new URL('./theme/VPNavBarTitle.vue', import.meta.url)),
+        },
+      ],
+    },
     define: {
       __BUILD_STAMP__: JSON.stringify(buildStamp),
     },
