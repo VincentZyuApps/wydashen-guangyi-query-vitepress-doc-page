@@ -67,6 +67,10 @@ export function iconUrl(icon: string, line: Line): string {
   return `${LINES[line].base}/cbg-icon/${icon.slice(index + marker.length)}?timestamp=${__BUILD_STAMP__}`
 }
 
+export function originalIconUrl(icon?: string): string {
+  return icon && /^https?:\/\//i.test(icon) ? icon : ''
+}
+
 export async function getJson<T>(url: string, timeout = 60000): Promise<T> {
   const controller = new AbortController()
   const timer = setTimeout(() => controller.abort(), timeout)
