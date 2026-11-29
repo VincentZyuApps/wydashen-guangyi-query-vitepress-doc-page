@@ -72,6 +72,12 @@ const data = ref<InventoryResponse | null>(null)
 const resultRef = ref<HTMLElement | null>(null)
 const recent = ref<RecentInventoryEntry[]>([])
 const fromCache = ref(false)
+
+const sourceNote = computed(() =>
+  fromCache.value
+    ? '当前数据来自本地缓存，未重新请求接口，内容可能有滞后。'
+    : '当前数据来自接口实时响应，本次已重新请求，内容为最新结果。',
+)
 const UUID_RE =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 
@@ -193,7 +199,6 @@ function onClearRecent() {
           <h2 class="result-title">藏宝阁衣柜</h2>
           <p class="result-sub">
             角色：{{ role }} · 线路：{{ LINES[line].label }}
-            <span v-if="fromCache"> · 来自缓存</span>
           </p>
         </div>
         <div class="result-actions">
@@ -203,6 +208,7 @@ function onClearRecent() {
           </button>
         </div>
       </div>
+      <p class="data-source-note" :class="fromCache ? 'is-cache' : 'is-live'">{{ sourceNote }}</p>
       <div class="result-stats">
         <div class="stat"><b>{{ total }}</b><span>分组条目</span></div>
         <div class="stat"><b>{{ uniqueTotal }}</b><span>去重数量</span></div>

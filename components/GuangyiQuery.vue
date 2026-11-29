@@ -49,6 +49,12 @@ const resultRef = ref<HTMLElement | null>(null)
 const recent = ref<RecentGuangyiEntry[]>([])
 const fromCache = ref(false)
 
+const sourceNote = computed(() =>
+  fromCache.value
+    ? '当前数据来自本地缓存，未重新请求接口，内容可能有滞后。'
+    : '当前数据来自接口实时响应，本次已重新请求，内容为最新结果。',
+)
+
 const wingData = ref<WingDataResult | null>(null)
 const dataLoading = ref(true)
 const dataDegraded = ref(false)
@@ -246,7 +252,6 @@ function onClearRecent() {
           <h2 class="result-title">光翼情况</h2>
           <p class="result-sub">
             角色：{{ role }} · 线路：{{ LINES[line].label }}
-            <span v-if="fromCache"> · 来自缓存</span>
           </p>
         </div>
         <div class="result-actions">
@@ -256,6 +261,7 @@ function onClearRecent() {
           <StyleSwitcher v-model="style" />
         </div>
       </div>
+      <p class="data-source-note" :class="fromCache ? 'is-cache' : 'is-live'">{{ sourceNote }}</p>
 
       <div class="result-stats">
         <div class="stat"><b>{{ stats.total }}</b><span>总数</span></div>
