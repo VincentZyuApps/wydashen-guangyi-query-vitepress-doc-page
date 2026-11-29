@@ -25,7 +25,7 @@ export default defineConfig({
   base,
   cleanUrls: true,
   head: [
-    ['link', { rel: 'icon', type: 'image/svg+xml', href: `${base}favicon.svg` }],
+    ['link', { rel: 'icon', type: 'image/svg+xml', sizes: 'any', href: `${base}favicon.svg?v=${buildStamp}` }],
   ],
   themeConfig: {
     logo: {
