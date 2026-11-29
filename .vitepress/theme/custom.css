@@ -194,6 +194,20 @@
   font-size: 13px;
 }
 
+.data-source-note {
+  margin: 6px 0 0;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.data-source-note.is-cache {
+  color: var(--vp-c-warning-1);
+}
+
+.data-source-note.is-live {
+  color: var(--vp-c-success-1);
+}
+
 /* ===== 加载指示 ===== */
 .loading-hint {
   display: inline-flex;
