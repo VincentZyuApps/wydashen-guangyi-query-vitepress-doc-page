@@ -26,6 +26,8 @@ async function render(): Promise<Blob> {
     cacheBust: true,
     backgroundColor:
       getComputedStyle(document.body).backgroundColor || '#ffffff',
+    filter: (node) =>
+      !(node instanceof HTMLElement && node.dataset.exportIgnore === 'true'),
   })
   if (!dataUrl.startsWith('data:image/')) throw new Error('渲染结果不是图片')
   return dataUrlToBlob(dataUrl)

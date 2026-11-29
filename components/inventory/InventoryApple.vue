@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { iconUrl, type Line, type InventoryCategory } from '../api'
 import type { TipBind } from '../../lib/itemTip'
+import InventoryOriginalLink from '../InventoryOriginalLink.vue'
 
 defineProps<{
   categories: InventoryCategory[]
@@ -45,6 +46,7 @@ defineProps<{
             <span :class="['inv-ap-name', { 'is-id': item.nameSource === 'id' }]">{{ item.name }}</span>
             <span v-if="item.season" class="inv-ap-season">{{ item.season }}</span>
           </div>
+          <InventoryOriginalLink :item="item" />
         </div>
       </div>
     </div>

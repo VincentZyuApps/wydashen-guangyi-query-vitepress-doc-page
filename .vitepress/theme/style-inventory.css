@@ -334,9 +334,42 @@
 .inventory-item,
 .inv-lxgw-card,
 .inv-ap-card {
+  position: relative;
   -webkit-user-select: none;
   user-select: none;
   -webkit-touch-callout: none;
+}
+
+/* 原图外链：小箭头，新标签打开网易 CBG 原图 */
+.inv-original-link {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  color: #fff;
+  background: rgba(15, 23, 42, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  opacity: 0.72;
+  transition: opacity 0.15s, background-color 0.15s, border-color 0.15s;
+}
+
+.inv-original-link:hover,
+.inv-original-link:focus-visible {
+  opacity: 1;
+  background: rgba(15, 23, 42, 0.8);
+  border-color: #fff;
+}
+
+.inv-original-link:focus-visible {
+  outline: 2px solid var(--vp-c-brand-1);
+  outline-offset: 1px;
 }
 
 /* ===== 详情气泡（Teleport 到 body，fixed 定位） ===== */
