@@ -51,8 +51,8 @@ const fromCache = ref(false)
 
 const sourceNote = computed(() =>
   fromCache.value
-    ? '当前数据来自本地缓存，未重新请求接口，内容可能有滞后。'
-    : '当前数据来自接口实时响应，本次已重新请求，内容为最新结果。',
+    ? '💾 当前数据来自本地缓存，未重新请求接口，内容可能有滞后。'
+    : '🛰️ 当前数据来自接口实时响应，本次已重新请求，内容为最新结果。',
 )
 
 const wingData = ref<WingDataResult | null>(null)
