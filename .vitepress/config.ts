@@ -36,6 +36,7 @@ export default defineConfig({
       { text: '🆔 获取国服玩家ID教程', link: '/docs/tutorial' },
       { text: '📖 API 文档', link: '/docs/api' },
       { text: '🤖 Koishi插件', link: '/docs/koishi-plugin' },
+      { text: '💬 反馈与交流', link: '/docs/feedback' },
     ],
     socialLinks: [
       {
@@ -66,6 +67,7 @@ export default defineConfig({
           items: [
             { text: '📖 API 接口文档', link: '/docs/api' },
             { text: '🤖 Koishi 插件手册', link: '/docs/koishi-plugin' },
+            { text: '💬 反馈与交流', link: '/docs/feedback' },
           ],
         },
       ],
