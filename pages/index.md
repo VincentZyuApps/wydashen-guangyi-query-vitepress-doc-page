@@ -9,7 +9,7 @@ hero:
     - theme: brand
       text: 🪽 光翼查询
       link: /docs/guangyi
-    - theme: brand
+    - theme: alt
       text: 👗 衣柜查询
       link: /docs/inventory
     - theme: alt
