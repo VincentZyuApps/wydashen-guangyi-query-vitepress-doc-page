@@ -35,6 +35,9 @@
   --vp-home-hero-name-background: linear-gradient(120deg, #cf4237 15%, #1f86a3 85%);
   --vp-home-hero-image-background-image: linear-gradient(-45deg, rgba(207, 66, 55, 0.38) 50%, rgba(90, 214, 245, 0.38) 50%);
   --vp-home-hero-image-filter: blur(56px);
+  --home-card-shadow: 0 18px 36px -18px rgba(11, 23, 56, 0.32), 0 0 0 1px rgba(207, 66, 55, 0.16);
+  --home-button-shadow: 0 12px 24px -10px rgba(207, 66, 55, 0.5);
+  --home-button-alt-shadow: 0 12px 24px -12px rgba(11, 23, 56, 0.35);
 
   /* 光翼状态语义色 */
   --wing-collected: #3fb950;
@@ -76,11 +79,73 @@
   --vp-home-hero-name-color: transparent;
   --vp-home-hero-name-background: linear-gradient(120deg, #ff6b60 15%, #5ad6f5 85%);
   --vp-home-hero-image-background-image: linear-gradient(-45deg, rgba(255, 98, 87, 0.42) 50%, rgba(90, 214, 245, 0.42) 50%);
+  --home-card-shadow: 0 18px 36px -18px rgba(0, 0, 0, 0.8), 0 0 26px -10px rgba(255, 98, 87, 0.35);
+  --home-button-shadow: 0 12px 26px -10px rgba(255, 98, 87, 0.55);
+  --home-button-alt-shadow: 0 12px 26px -12px rgba(90, 214, 245, 0.32);
 
   --wing-collected: #56d364;
   --wing-deposited: #f0b357;
   --wing-notredeemed: #ff6b6b;
   --wing-uncollected: #7f8aa6;
+}
+
+/* ===== 首页 Hero 按钮与特性卡片 ===== */
+@media (min-width: 640px) {
+  .VPHome .VPHero .actions {
+    display: grid;
+    grid-template-columns: repeat(3, max-content);
+  }
+}
+
+.VPHome .VPHero .VPButton {
+  transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.24s ease, color 0.25s, border-color 0.25s, background-color 0.25s;
+}
+
+.VPHome .VPHero .VPButton:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: var(--home-button-shadow);
+}
+
+.VPHome .VPHero .VPButton:active {
+  transform: translateY(-1px) scale(0.98);
+}
+
+.VPHome .VPHero .VPButton.alt:hover {
+  border-color: var(--vp-c-brand-1);
+  background-color: var(--vp-c-brand-soft);
+  color: var(--vp-c-brand-1);
+  box-shadow: var(--home-button-alt-shadow);
+}
+
+.VPHome .VPHomeFeatures .VPFeature {
+  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.28s ease, border-color 0.25s, background-color 0.25s;
+}
+
+.VPHome .VPHomeFeatures .VPFeature:hover {
+  transform: translateY(-8px) scale(1.02);
+  border-color: var(--vp-c-brand-1);
+  background-color: var(--vp-c-bg-elv);
+  box-shadow: var(--home-card-shadow);
+}
+
+.VPHome .VPHomeFeatures .VPFeature .title {
+  transition: color 0.25s;
+}
+
+.VPHome .VPHomeFeatures .VPFeature:hover .title {
+  color: var(--vp-c-brand-1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .VPHome .VPHero .VPButton,
+  .VPHome .VPHomeFeatures .VPFeature {
+    transition-duration: 0.01ms;
+  }
+
+  .VPHome .VPHero .VPButton:hover,
+  .VPHome .VPHomeFeatures .VPFeature:hover {
+    transform: none;
+  }
 }
 
 /* ===== 查询页通用 ===== */
