@@ -126,13 +126,30 @@ const stats = computed(() => {
 
 const hasResult = computed(() => apiWings.value.length > 0)
 
+function summarizeWings(wings: WingData[]) {
+  if (wingData.value && useFullMap.value) {
+    const processed = processWingData(wings, wingData.value.fullMap)
+    return {
+      total: processed.length,
+      collected: processed.filter((w) => w.collected).length,
+    }
+  }
+  return {
+    total: wings.length,
+    collected: wings.filter((w) => w.collected).length,
+  }
+}
+
 const recentItems = computed(() =>
-  recent.value.map((e) => ({
-    id: e.id,
-    title: e.id,
-    meta: `已收集 ${e.collected}/${e.total}`,
-    savedAt: e.savedAt,
-  })),
+  recent.value.map((e) => {
+    const summary = summarizeWings(e.wings)
+    return {
+      id: e.id,
+      title: e.id,
+      meta: `已收集 ${summary.collected}/${summary.total}`,
+      savedAt: e.savedAt,
+    }
+  }),
 )
 
 async function query() {
@@ -159,13 +176,13 @@ async function query() {
     role.value = res.roleId || id
     apiWings.value = inner.wing_buffs as WingData[]
     fromCache.value = false
-    const collected = apiWings.value.filter((w) => w.collected).length
+    const summary = summarizeWings(apiWings.value)
     recent.value = pushRecent<RecentGuangyiEntry>(RECENT_KEY, recent.value, {
       id: role.value,
       line: line.value,
       savedAt: Date.now(),
-      total: apiWings.value.length,
-      collected,
+      total: summary.total,
+      collected: summary.collected,
       wings: apiWings.value,
     })
   } catch (e: unknown) {
@@ -266,7 +283,7 @@ function onClearRecent() {
         <div class="stat"><b>{{ stats.notRedeemed }}</b><span>未兑换</span></div>
       </div>
 
-      <div class="wing-kind-groups">
+      <div class="wing-kind-groups" :class="{ 'is-degraded': dataDegraded }">
         <section
           v-for="kg in kindGroups"
           :key="kg.kind"
@@ -291,6 +308,7 @@ function onClearRecent() {
                 <span><b>{{ kg.stats.progress.toFixed(1) }}%</b> 进度</span>
               </template>
               <template v-else-if="!dataDegraded && kg.kind === 'unknown'">
+                <span><b>{{ kg.stats.uncollected }}</b> 未收集</span>
                 <span><b>{{ kg.stats.progress.toFixed(1) }}%</b> 进度</span>
               </template>
             </div>

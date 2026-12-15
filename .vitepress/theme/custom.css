@@ -530,6 +530,12 @@
   color: var(--vp-c-brand-1);
 }
 
+.wing-kind-groups.is-degraded .pp-cat-head,
+.wing-kind-groups.is-degraded .wp-cat-head,
+.wing-kind-groups.is-degraded .ap-head {
+  display: none;
+}
+
 @media (max-width: 640px) {
   .wing-kind-groups {
     gap: 16px;
