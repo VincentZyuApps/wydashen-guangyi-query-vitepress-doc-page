@@ -3,15 +3,14 @@ import { computed, markRaw, onMounted, ref, watch } from 'vue'
 import { getJson, LINES, type Line, type LightResponse } from './api'
 import {
   assetUrl,
-  buildCategoryView,
   calcWingStats,
   getWingData,
-  groupWingsByCategory,
+  groupWingsByKind,
   processWingData,
-  type CategoryView,
   type WingData,
   type WingDataResult,
   type WingDisplayData,
+  type WingKindGroup,
   type WingStyle,
 } from '../lib/wing'
 import {
@@ -113,12 +112,9 @@ const processedWings = computed<WingDisplayData[]>(() => {
   }))
 })
 
-const viewGroups = computed<CategoryView[]>(() => {
+const kindGroups = computed<WingKindGroup[]>(() => {
   if (!wingData.value) return []
-  return buildCategoryView(
-    groupWingsByCategory(processedWings.value),
-    wingData.value.spiritMap,
-  )
+  return groupWingsByKind(processedWings.value, wingData.value.spiritMap)
 })
 
 const stats = computed(() => {
@@ -270,7 +266,38 @@ function onClearRecent() {
         <div class="stat"><b>{{ stats.notRedeemed }}</b><span>未兑换</span></div>
       </div>
 
-      <component :is="styleComp" :groups="viewGroups" :asset-url="assetUrl" />
+      <div class="wing-kind-groups">
+        <section
+          v-for="kg in kindGroups"
+          :key="kg.kind"
+          class="wing-kind-section"
+          :class="`wing-kind-${kg.kind}`"
+        >
+          <div class="wing-kind-head">
+            <div class="wing-kind-heading">
+              <span class="wing-kind-emoji" aria-hidden="true">{{ kg.emoji }}</span>
+              <h3 class="wing-kind-title">{{ kg.label }}</h3>
+            </div>
+            <div class="wing-kind-stats">
+              <span><b>{{ kg.stats.total }}</b> 总数</span>
+              <span><b>{{ kg.stats.collected }}</b> 已收集</span>
+              <template v-if="!dataDegraded && kg.kind === 'map'">
+                <span><b>{{ kg.stats.uncollected }}</b> 未收集</span>
+                <span><b>{{ kg.stats.progress.toFixed(1) }}%</b> 进度</span>
+              </template>
+              <template v-else-if="!dataDegraded && kg.kind === 'permanent'">
+                <span><b>{{ kg.stats.deposited }}</b> 已存放</span>
+                <span><b>{{ kg.stats.notRedeemed }}</b> 未兑换</span>
+                <span><b>{{ kg.stats.progress.toFixed(1) }}%</b> 进度</span>
+              </template>
+              <template v-else-if="!dataDegraded && kg.kind === 'unknown'">
+                <span><b>{{ kg.stats.progress.toFixed(1) }}%</b> 进度</span>
+              </template>
+            </div>
+          </div>
+          <component :is="styleComp" :groups="kg.categories" :asset-url="assetUrl" />
+        </section>
+      </div>
     </section>
 
     <ExportActions
