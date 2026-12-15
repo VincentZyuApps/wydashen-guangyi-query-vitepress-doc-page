@@ -527,3 +527,91 @@
   opacity: 0;
   transform: translateY(4px) scale(0.97);
 }
+
+/* ===== 手机端：衣柜物品列表固定两列，避免窄屏退化为单列 ===== */
+@media (max-width: 640px) {
+  .inventory-grid,
+  .inv-lxgw-grid,
+  .inv-ap-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  /* VitePress 默认风格 */
+  .inventory-item {
+    min-width: 0;
+    padding: 6px 5px;
+  }
+  .inventory-item img {
+    width: 46px;
+    height: 46px;
+  }
+  .inventory-item span {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  /* LXGW 风格 */
+  .inv-lxgw-grid {
+    gap: 8px;
+  }
+  .inv-lxgw-card {
+    min-width: 0;
+    min-height: 104px;
+    padding: 8px 4px 6px;
+  }
+  .inv-lxgw-icon {
+    width: 58px;
+    height: 58px;
+  }
+  .inv-lxgw-name {
+    max-width: 100%;
+    font-size: 12px;
+  }
+  .inv-lxgw-head,
+  .inv-ap-head {
+    gap: 8px;
+    padding: 8px 12px;
+  }
+
+  /* Apple 风格 */
+  .inv-ap-grid {
+    gap: 6px;
+  }
+  .inv-ap-card {
+    min-width: 0;
+    gap: 6px;
+    padding: 6px 8px;
+    border-radius: 14px;
+  }
+  .inv-ap-icon-wrap {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+  }
+  .inv-ap-icon {
+    width: 28px;
+    height: 28px;
+  }
+  .inv-ap-info {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .inv-ap-name {
+    max-width: 100%;
+  }
+  .inv-ap-season {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* 右上角原图外链在窄卡片里缩小，避免压住图标/文字 */
+  .inv-original-link {
+    top: 3px;
+    right: 3px;
+    width: 18px;
+    height: 18px;
+    border-radius: 6px;
+  }
+}
