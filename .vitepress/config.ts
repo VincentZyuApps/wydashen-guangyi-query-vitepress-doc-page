@@ -26,10 +26,10 @@ export default defineConfig({
   base,
   cleanUrls: true,
   head: [
-    ['link', { rel: 'icon', type: 'image/svg+xml', sizes: 'any', href: `${base}favicon.svg?v=${buildStamp}` }],
+    ['link', { rel: 'icon', type: 'image/png', href: `${base}logo.png?v=${buildStamp}` }],
   ],
   themeConfig: {
-    logo: '/favicon.svg',
+    logo: '/logo.png',
     nav: [
       { text: '🪽 光翼查询', link: '/docs/guangyi' },
       { text: '👗 衣柜查询', link: '/docs/inventory' },
