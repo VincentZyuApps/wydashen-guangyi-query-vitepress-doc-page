@@ -21,7 +21,14 @@ VitePress 交互式文档与数据可视化站点：光翼与藏宝阁衣柜在�
 
 ## 📸 站点预览
 
-[![VitePress 站点预览](preview.png)](https://vincentzyuapps.github.io/wydashen-guangyi-query-vitepress-doc-page/)
+### 🏠 首页
+[![首页预览](preview/homepage.png)](https://vincentzyuapps.github.io/wydashen-guangyi-query-vitepress-doc-page/)
+
+### 🪽 光翼查询
+[![光翼查询预览](preview/guangyi.png)](https://vincentzyuapps.github.io/wydashen-guangyi-query-vitepress-doc-page/)
+
+### 👗 衣柜查询
+[![衣柜查询预览](preview/inventory.png)](https://vincentzyuapps.github.io/wydashen-guangyi-query-vitepress-doc-page/)
 
 ---
 
