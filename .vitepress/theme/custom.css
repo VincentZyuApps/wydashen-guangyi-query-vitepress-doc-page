@@ -469,6 +469,94 @@
 }
 
 /* ===== 永久翼 / 地图翼双分组 ===== */
+.wing-kind-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 12px;
+  margin: 0 0 16px;
+}
+
+.kind-summary-item {
+  padding: 12px 18px;
+  border: 2px solid var(--vp-c-divider);
+  border-radius: 15px;
+  background: var(--vp-c-bg);
+  box-shadow: 0 4px 16px rgba(31, 38, 135, 0.08);
+}
+
+.kind-summary-item.kind-map {
+  border-color: rgba(43, 127, 184, 0.45);
+}
+
+.kind-summary-item.kind-permanent {
+  border-color: rgba(123, 79, 201, 0.45);
+}
+
+.kind-summary-item.kind-unknown {
+  border-color: rgba(138, 138, 147, 0.45);
+}
+
+.kind-summary-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+  font-size: 18px;
+  font-weight: 900;
+  line-height: 1.25;
+  color: var(--vp-c-text-1);
+}
+
+.kind-summary-emoji {
+  font-size: 20px;
+  line-height: 1;
+}
+
+.kind-summary-item.kind-map .kind-summary-title {
+  color: #2b7fb8;
+}
+
+.kind-summary-item.kind-permanent .kind-summary-title {
+  color: #6a3bd6;
+}
+
+.dark .kind-summary-item.kind-map .kind-summary-title {
+  color: #7cc8f0;
+}
+
+.dark .kind-summary-item.kind-permanent .kind-summary-title {
+  color: #b79aff;
+}
+
+.kind-summary-stats {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--vp-c-text-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.kind-summary-stats b {
+  font-weight: 800;
+  color: var(--vp-c-brand-1);
+}
+
+.kind-summary-item.kind-map .kind-summary-stats b {
+  color: #2b7fb8;
+}
+
+.kind-summary-item.kind-permanent .kind-summary-stats b {
+  color: #6a3bd6;
+}
+
+.dark .kind-summary-item.kind-map .kind-summary-stats b {
+  color: #7cc8f0;
+}
+
+.dark .kind-summary-item.kind-permanent .kind-summary-stats b {
+  color: #b79aff;
+}
+
 .wing-kind-groups {
   display: flex;
   flex-direction: column;
@@ -538,6 +626,22 @@
 }
 
 @media (max-width: 640px) {
+  .wing-kind-summary {
+    gap: 10px;
+  }
+
+  .kind-summary-item {
+    padding: 10px 14px;
+  }
+
+  .kind-summary-title {
+    font-size: 16px;
+  }
+
+  .kind-summary-stats {
+    font-size: 13px;
+  }
+
   .wing-kind-groups {
     gap: 16px;
   }

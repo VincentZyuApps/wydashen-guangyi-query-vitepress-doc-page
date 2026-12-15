@@ -1,3 +1,25 @@
+/* 永久翼 / 地图翼顶部进度卡片：干净主题 */
+.wing-style-vitepress .kind-summary-item {
+  border-left: 4px solid #2b8a9e;
+  border-radius: 12px;
+  background: var(--vp-c-bg);
+}
+.wing-style-vitepress .kind-summary-item.kind-permanent {
+  border-left-color: var(--vp-c-brand-1);
+}
+.wing-style-vitepress .kind-summary-item.kind-unknown {
+  border-left-color: var(--vp-c-text-3);
+}
+.wing-style-vitepress .kind-summary-stats b {
+  color: var(--vp-c-text-1);
+}
+.wing-style-vitepress .kind-summary-item.kind-map .kind-summary-stats b {
+  color: #1f7a8c;
+}
+.dark .wing-style-vitepress .kind-summary-item.kind-map .kind-summary-stats b {
+  color: #5ad6f5;
+}
+
 /* 永久翼 / 地图翼分组头：干净主题 */
 .wing-style-vitepress .wing-kind-head {
   background: var(--vp-c-bg);

@@ -36,7 +36,7 @@ export const KIND_LABEL: Record<WingKind, string> = {
 
 export const KIND_EMOJI: Record<WingKind, string> = {
   map: '🗺️',
-  permanent: '👻',
+  permanent: '🔥',
   unknown: '🏷️',
 }
 

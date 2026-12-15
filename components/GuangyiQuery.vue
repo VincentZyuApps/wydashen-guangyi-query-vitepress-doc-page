@@ -283,6 +283,37 @@ function onClearRecent() {
         <div class="stat"><b>{{ stats.notRedeemed }}</b><span>未兑换</span></div>
       </div>
 
+      <div v-if="kindGroups.length" class="wing-kind-summary">
+        <div
+          v-for="kg in kindGroups"
+          :key="kg.kind"
+          class="kind-summary-item"
+          :class="`kind-${kg.kind}`"
+        >
+          <div class="kind-summary-title">
+            <span class="kind-summary-emoji" aria-hidden="true">{{ kg.emoji }}</span>
+            <span>{{ kg.label }}</span>
+          </div>
+          <div class="kind-summary-stats">
+            <template v-if="!dataDegraded && kg.kind === 'map'">
+              已收集 <b>{{ kg.stats.collected }}/{{ kg.stats.total }}</b> · 未收集
+              <b>{{ kg.stats.uncollected }}</b> · 进度
+              <b>{{ kg.stats.progress.toFixed(1) }}%</b>
+            </template>
+            <template v-else-if="!dataDegraded && kg.kind === 'permanent'">
+              已收集 <b>{{ kg.stats.collected }}/{{ kg.stats.total }}</b> · 已存放
+              <b>{{ kg.stats.deposited }}</b> · 未兑换
+              <b>{{ kg.stats.notRedeemed }}</b> · 进度
+              <b>{{ kg.stats.progress.toFixed(1) }}%</b>
+            </template>
+            <template v-else>
+              已收集 <b>{{ kg.stats.collected }}/{{ kg.stats.total }}</b> · 进度
+              <b>{{ kg.stats.progress.toFixed(1) }}%</b>
+            </template>
+          </div>
+        </div>
+      </div>
+
       <div class="wing-kind-groups" :class="{ 'is-degraded': dataDegraded }">
         <section
           v-for="kg in kindGroups"
