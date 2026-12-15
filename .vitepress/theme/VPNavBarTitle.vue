@@ -49,12 +49,61 @@ const { hasSidebar } = useSidebar()
   font-weight: 600;
 }
 
+.title span {
+  display: inline-block;
+  transform-origin: left center;
+  transition:
+    transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1),
+    color 0.2s ease;
+}
+
 :deep(.logo) {
   height: 32px;
   width: 32px;
   flex-shrink: 0;
   object-fit: contain;
   margin-right: 8px;
+  transform-origin: center;
+  transition:
+    transform 0.26s cubic-bezier(0.34, 1.56, 0.64, 1),
+    filter 0.26s ease;
+  will-change: transform;
+}
+
+@media (hover: hover) {
+  .logo-link:hover :deep(.logo) {
+    transform: scale(1.08) rotate(-4deg);
+    filter: drop-shadow(0 3px 6px rgba(207, 66, 55, 0.28));
+  }
+
+  .title:hover span {
+    color: var(--vp-c-brand-1);
+    transform: translateX(1px) translateY(-1px);
+  }
+}
+
+.logo-link:active :deep(.logo) {
+  transform: scale(0.93) rotate(2deg);
+  transition-duration: 0.08s;
+}
+
+.title:active span {
+  transform: scale(0.97);
+  transition-duration: 0.08s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .title span,
+  :deep(.logo) {
+    transition: none;
+  }
+
+  .logo-link:hover :deep(.logo),
+  .logo-link:active :deep(.logo),
+  .title:hover span,
+  .title:active span {
+    transform: none;
+  }
 }
 
 @media (min-width: 960px) {
