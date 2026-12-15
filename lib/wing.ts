@@ -3,9 +3,9 @@
 export interface WingData {
   name: string
   collected: boolean
-  deposited: boolean
+  deposited?: boolean
   last_conversion?: number
-  deposit_id?: string
+  deposit_id?: string | number
 }
 
 export interface WingMapItem {
@@ -23,6 +23,38 @@ export interface WingDisplayData extends WingData {
 }
 
 export type WingStyle = 'vitepress' | 'lxgw' | 'apple'
+
+export type WingKind = 'map' | 'permanent' | 'unknown'
+
+export const KIND_ORDER: WingKind[] = ['map', 'permanent', 'unknown']
+
+export const KIND_LABEL: Record<WingKind, string> = {
+  map: '地图翼',
+  permanent: '永久翼',
+  unknown: '未分类',
+}
+
+export const KIND_EMOJI: Record<WingKind, string> = {
+  map: '🗺️',
+  permanent: '👻',
+  unknown: '🏷️',
+}
+
+export const PERMANENT_WING_CATEGORIES = ['普通永久', '复刻永久'] as const
+
+export const MAP_WING_CATEGORIES = [
+  '遇境', '云巢', '晨岛', '云野', '雨林', '霞谷', '暮土', '禁阁', '暴风眼', '破晓季', '狂欢船队',
+] as const
+
+export function wingKindOf(
+  wing: Pick<WingDisplayData, 'name' | 'category'>,
+): WingKind {
+  if (wing.name.startsWith('s_')) return 'permanent'
+  if (wing.name.startsWith('l_')) return 'map'
+  if ((PERMANENT_WING_CATEGORIES as readonly string[]).includes(wing.category)) return 'permanent'
+  if ((MAP_WING_CATEGORIES as readonly string[]).includes(wing.category)) return 'map'
+  return 'unknown'
+}
 
 // 分类固定顺序（稳定小数据，内联兜底）
 export const CATEGORY_ORDER: string[] = [
@@ -192,6 +224,55 @@ export interface CategoryView {
   collected: number
   progress: number
   items: WingView[]
+}
+
+export interface KindStats {
+  total: number
+  collected: number
+  deposited: number
+  notRedeemed: number
+  uncollected: number
+  progress: number
+}
+
+export interface WingKindGroup {
+  kind: WingKind
+  label: string
+  emoji: string
+  categories: CategoryView[]
+  stats: KindStats
+}
+
+export function calcKindStats(wings: WingDisplayData[]): KindStats {
+  const { total, collected, deposited, notRedeemed } = calcWingStats(wings)
+  const uncollected = Math.max(0, total - collected - deposited - notRedeemed)
+  const progress = total ? (collected / total) * 100 : 0
+  return { total, collected, deposited, notRedeemed, uncollected, progress }
+}
+
+export function groupWingsByKind(
+  wings: WingDisplayData[],
+  spiritMap: Map<string, string>,
+): WingKindGroup[] {
+  const byKind = new Map<WingKind, WingDisplayData[]>()
+  wings.forEach((w) => {
+    const kind = wingKindOf(w)
+    if (!byKind.has(kind)) byKind.set(kind, [])
+    byKind.get(kind)!.push(w)
+  })
+  const groups: WingKindGroup[] = []
+  for (const kind of KIND_ORDER) {
+    const kindWings = byKind.get(kind)
+    if (!kindWings?.length) continue
+    groups.push({
+      kind,
+      label: KIND_LABEL[kind],
+      emoji: KIND_EMOJI[kind],
+      categories: buildCategoryView(groupWingsByCategory(kindWings), spiritMap),
+      stats: calcKindStats(kindWings),
+    })
+  }
+  return groups
 }
 
 function natureTextOf(w: WingDisplayData, spiritMap: Map<string, string>): string {

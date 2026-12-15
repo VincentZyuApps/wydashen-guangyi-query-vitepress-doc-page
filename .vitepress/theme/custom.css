@@ -468,6 +468,83 @@
   display: none !important;
 }
 
+/* ===== 永久翼 / 地图翼双分组 ===== */
+.wing-kind-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.wing-kind-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.wing-kind-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 10px 16px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 14px;
+  background: var(--vp-c-bg);
+}
+
+.wing-kind-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.wing-kind-emoji {
+  font-size: 18px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.wing-kind-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--vp-c-text-1);
+}
+
+.wing-kind-stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--vp-c-text-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.wing-kind-stats b {
+  font-size: 13px;
+  color: var(--vp-c-brand-1);
+}
+
+@media (max-width: 640px) {
+  .wing-kind-groups {
+    gap: 16px;
+  }
+
+  .wing-kind-head {
+    align-items: flex-start;
+    padding: 9px 12px;
+  }
+
+  .wing-kind-stats {
+    gap: 4px 12px;
+  }
+}
+
 /* ===== 加宽中间（修复回归 + 宽屏自适应） ===== */
 .query-page .VPDoc .container { max-width: min(1680px, 94vw); }
 .query-page .VPDoc .content,
