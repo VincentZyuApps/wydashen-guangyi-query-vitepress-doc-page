@@ -169,7 +169,7 @@ function onClearRecent() {
       <input
         v-model="uuid"
         type="text"
-        placeholder="输入角色原 ID（长UUID），例如 123e4567-…"
+        placeholder="输入角色原 ID（长UUID），例如 123e4567-e89b-12d3-a456-426614174000"
         @keyup.enter="query"
       />
       <LineSwitch v-model="line" />
