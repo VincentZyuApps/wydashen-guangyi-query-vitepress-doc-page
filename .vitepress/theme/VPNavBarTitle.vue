@@ -11,11 +11,11 @@ const { hasSidebar } = useSidebar()
   <div class="VPNavBarTitle" :class="{ 'has-sidebar': hasSidebar }">
     <a
       class="logo-link"
-      href="https://github.com/vuejs/vitepress"
+      href="https://github.com/VincentZyuApps/wydashen-guangyi-query-vitepress-doc-page"
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="VitePress 官方 GitHub"
-      title="VitePress 官方 GitHub"
+      aria-label="GitHub 仓库主页"
+      title="GitHub 仓库主页"
     >
       <VPImage v-if="theme.logo" class="logo" :image="theme.logo" />
     </a>
@@ -50,8 +50,10 @@ const { hasSidebar } = useSidebar()
 }
 
 :deep(.logo) {
-  height: var(--vp-nav-logo-height);
-  width: auto;
+  height: 32px;
+  width: 32px;
+  flex-shrink: 0;
+  object-fit: contain;
   margin-right: 8px;
 }
 

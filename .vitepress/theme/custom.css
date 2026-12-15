@@ -33,6 +33,8 @@
 
   --vp-home-hero-name-color: transparent;
   --vp-home-hero-name-background: linear-gradient(120deg, #cf4237 15%, #1f86a3 85%);
+  --vp-home-hero-image-background-image: linear-gradient(-45deg, rgba(207, 66, 55, 0.38) 50%, rgba(90, 214, 245, 0.38) 50%);
+  --vp-home-hero-image-filter: blur(56px);
 
   /* 光翼状态语义色 */
   --wing-collected: #3fb950;
@@ -73,15 +75,12 @@
 
   --vp-home-hero-name-color: transparent;
   --vp-home-hero-name-background: linear-gradient(120deg, #ff6b60 15%, #5ad6f5 85%);
+  --vp-home-hero-image-background-image: linear-gradient(-45deg, rgba(255, 98, 87, 0.42) 50%, rgba(90, 214, 245, 0.42) 50%);
 
   --wing-collected: #56d364;
   --wing-deposited: #f0b357;
   --wing-notredeemed: #ff6b6b;
   --wing-uncollected: #7f8aa6;
-}
-
-.VPNavBarTitle .logo {
-  border-radius: 6px;
 }
 
 /* ===== 查询页通用 ===== */

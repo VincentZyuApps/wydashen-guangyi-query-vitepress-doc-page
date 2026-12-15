@@ -5,6 +5,10 @@ hero:
   name: 网易大神光翼与藏宝阁
   text: 在线查询与 API 文档
   tagline: 光翼短 ID · 衣柜长UUID · 国内直连与 CF 双线路
+  image:
+    light: /logo-light.png
+    dark: /logo-dark.png
+    alt: 网易大神光翼与藏宝阁 logo
   actions:
     - theme: brand
       text: 🪽 光翼查询

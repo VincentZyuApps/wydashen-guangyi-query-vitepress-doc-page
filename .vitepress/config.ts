@@ -26,11 +26,18 @@ export default defineConfig({
   base,
   cleanUrls: true,
   head: [
-    ['link', { rel: 'icon', type: 'image/png', href: `${base}logo.png?v=${buildStamp}` }],
+    ['link', { rel: 'icon', type: 'image/png', href: `${base}favicon-light.png?v=${buildStamp}` }],
+    ['link', { rel: 'icon', type: 'image/png', href: `${base}favicon-light.png?v=${buildStamp}`, media: '(prefers-color-scheme: light)' }],
+    ['link', { rel: 'icon', type: 'image/png', href: `${base}favicon-dark.png?v=${buildStamp}`, media: '(prefers-color-scheme: dark)' }],
   ],
   themeConfig: {
-    logo: '/logo.png',
+    logo: {
+      light: '/logo-light.png',
+      dark: '/logo-dark.png',
+      alt: '网易大神光翼与藏宝阁',
+    },
     nav: [
+      { text: '🏠 首页', link: '/' },
       { text: '🪽 光翼查询', link: '/docs/guangyi' },
       { text: '👗 衣柜查询', link: '/docs/inventory' },
       { text: '🆔 获取国服玩家ID教程', link: '/docs/tutorial' },
