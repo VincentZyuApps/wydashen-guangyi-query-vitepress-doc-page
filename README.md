@@ -1,10 +1,10 @@
 # 光翼与藏宝阁 VitePress 交互式文档站 🕊️
 
-[![GitHub - Plugin](https://img.shields.io/badge/GitHub-插件主仓-181717?logo=github&style=for-the-badge)](https://github.com/VincentZyuApps/koishi-plugin-wydashen-guangyi-query)
-[![Gitee - Plugin](https://img.shields.io/badge/Gitee-插件主仓-C71D23?logo=gitee&style=for-the-badge)](https://gitee.com/vincent-zyu/koishi-plugin-wydashen-guangyi-query)
+[![GitHub - koishi插件仓库](https://img.shields.io/badge/GitHub-koishi插件仓库-5546a3?logo=github&style=for-the-badge&labelColor=181717)](https://github.com/VincentZyuApps/koishi-plugin-wydashen-guangyi-query)
+[![Gitee - koishi插件仓库](https://img.shields.io/badge/Gitee-koishi插件仓库-5546a3?logo=gitee&style=for-the-badge&labelColor=C71D23)](https://gitee.com/vincent-zyu/koishi-plugin-wydashen-guangyi-query)
 <br>
-[![GitHub - Docs](https://img.shields.io/badge/GitHub-文档页面-181717?logo=github&style=for-the-badge)](https://github.com/VincentZyuApps/wydashen-guangyi-query-vitepress-doc-page)
-[![Gitee - Docs](https://img.shields.io/badge/Gitee-文档页面-C71D23?logo=gitee&style=for-the-badge)](https://gitee.com/vincent-zyu/wydashen-guangyi-query-vitepress-doc-page)
+[![GitHub - 在线页面前端仓库](https://img.shields.io/badge/GitHub-在线页面前端仓库-646cff?logo=github&style=for-the-badge&labelColor=181717)](https://github.com/VincentZyuApps/wydashen-guangyi-query-vitepress-doc-page)
+[![Gitee - 在线页面前端仓库](https://img.shields.io/badge/Gitee-在线页面前端仓库-646cff?logo=gitee&style=for-the-badge&labelColor=C71D23)](https://gitee.com/vincent-zyu/wydashen-guangyi-query-vitepress-doc-page)
 
 ![VitePress](https://img.shields.io/badge/VitePress-1.6-646cff?logo=vitepress&logoColor=white)
 ![Vue](https://img.shields.io/badge/Vue-3.5-42b883?logo=vuedotjs&logoColor=white)
