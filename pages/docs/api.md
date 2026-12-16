@@ -19,7 +19,7 @@ curl "https://cf-guangyi.vincentzyu233.cn/checkHealth"
 {
   "status": "ok",
   "code": 200,
-  "version": "0.8.2-beta.2",
+  "version": "0.8.3-beta.3",
   "timestamp": "2026-11-27T10:00:00"
 }
 ```
