@@ -15,9 +15,33 @@ const heroAlt = computed(() => {
 })
 
 // 仓库 remote：git@github.com:VincentZyuApps/wydashen-guangyi-query-vitepress-doc-page.git
-const GITHUB_REPO_URL =
-  'https://github.com/VincentZyuApps/wydashen-guangyi-query-vitepress-doc-page'
-const GITHUB_AUTHOR_URL = 'https://github.com/VincentZyu233'
+const menuItems = [
+  {
+    label: 'GitHub · Koishi 插件仓库',
+    sub: '插件源码与更新',
+    href: 'https://github.com/VincentZyuApps/koishi-plugin-wydashen-guangyi-query',
+  },
+  {
+    label: 'Gitee · Koishi 插件仓库',
+    sub: '国内镜像仓库',
+    href: 'https://gitee.com/vincent-zyu/koishi-plugin-wydashen-guangyi-query',
+  },
+  {
+    label: 'GitHub · 在线页面前端仓库',
+    sub: '文档站源码与更新',
+    href: 'https://github.com/VincentZyuApps/wydashen-guangyi-query-vitepress-doc-page',
+  },
+  {
+    label: 'Gitee · 在线页面前端仓库',
+    sub: '文档站国内镜像',
+    href: 'https://gitee.com/vincent-zyu/wydashen-guangyi-query-vitepress-doc-page',
+  },
+  {
+    label: '作者 GitHub 主页',
+    sub: '@VincentZyu233',
+    href: 'https://github.com/VincentZyu233',
+  },
+]
 
 // 连续点击彩蛋：时间窗内点击达到阈值后弹出菜单
 const CLICK_WINDOW_MS = 2500
@@ -27,7 +51,6 @@ const bouncing = ref(false)
 const menuOpen = ref(false)
 const triggerRef = ref<HTMLButtonElement | null>(null)
 const menuRef = ref<HTMLElement | null>(null)
-const firstLinkRef = ref<HTMLAnchorElement | null>(null)
 const menuPos = ref({ top: 0, left: 0 })
 
 const clickTimes: number[] = []
@@ -41,7 +64,7 @@ function prefersReducedMotion() {
   )
 }
 
-function updateMenuPos(estWidth = 208, estHeight = 192) {
+function updateMenuPos(estWidth = 232, estHeight = 320) {
   const trigger = triggerRef.value
   if (!trigger || typeof window === 'undefined') return
   const rect = trigger.getBoundingClientRect()
@@ -121,7 +144,9 @@ watch(menuOpen, (open) => {
     document.addEventListener('keydown', onDocumentKeydown)
     window.addEventListener('resize', updateMenuPos)
     window.addEventListener('scroll', updateMenuPos, { capture: true, passive: true })
-    nextTick(() => firstLinkRef.value?.focus({ preventScroll: true }))
+    nextTick(() => {
+      menuRef.value?.querySelector<HTMLAnchorElement>('a')?.focus({ preventScroll: true })
+    })
   } else {
     document.removeEventListener('click', onDocumentClick)
     document.removeEventListener('keydown', onDocumentKeydown)
@@ -176,27 +201,17 @@ onBeforeUnmount(() => {
         >
           <p class="hero-logo-menu-title">🎉 彩蛋解锁</p>
           <a
-            ref="firstLinkRef"
+            v-for="item in menuItems"
+            :key="item.href"
             class="hero-logo-menu-item"
-            :href="GITHUB_REPO_URL"
+            :href="item.href"
             target="_blank"
             rel="noopener noreferrer"
             role="menuitem"
             @click="closeMenu()"
           >
-            <span class="item-main">GitHub 仓库主页</span>
-            <span class="item-sub">查看源码与更新</span>
-          </a>
-          <a
-            class="hero-logo-menu-item"
-            :href="GITHUB_AUTHOR_URL"
-            target="_blank"
-            rel="noopener noreferrer"
-            role="menuitem"
-            @click="closeMenu()"
-          >
-            <span class="item-main">作者 GitHub 主页</span>
-            <span class="item-sub">@VincentZyu233</span>
+            <span class="item-main">{{ item.label }}</span>
+            <span class="item-sub">{{ item.sub }}</span>
           </a>
         </div>
       </Transition>
@@ -297,7 +312,7 @@ onBeforeUnmount(() => {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  min-width: 208px;
+  min-width: 232px;
   padding: 8px;
   border: 1px solid var(--vp-c-divider);
   border-radius: 14px;
