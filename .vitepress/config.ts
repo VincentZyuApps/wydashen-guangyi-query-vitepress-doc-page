@@ -57,13 +57,27 @@ export default defineConfig({
       alt: '网易大神光翼与藏宝阁',
     },
     nav: [
-      { text: '🏠 首页', link: '/' },
-      { text: '🪽 光翼查询', link: '/docs/guangyi' },
-      { text: '👗 衣柜查询', link: '/docs/inventory' },
-      { text: '🆔 获取国服玩家ID教程', link: '/docs/tutorial' },
-      { text: '📖 API 文档', link: '/docs/api' },
-      { text: '🤖 Koishi插件', link: '/docs/koishi-plugin' },
-      { text: '💬 反馈与交流', link: '/docs/feedback' },
+      {
+        text: '🛠️ 在线查询工具',
+        items: [
+          { text: '🪽 光翼查询', link: '/docs/guangyi' },
+          { text: '👗 衣柜查询', link: '/docs/inventory' },
+          { text: '🆔 游戏 ID 获取教程', link: '/docs/tutorial' },
+        ],
+      },
+      {
+        text: '📚 开发与生态',
+        items: [
+          { text: '📖 API 接口文档', link: '/docs/api' },
+          { text: '🤖 Koishi 插件手册', link: '/docs/koishi-plugin' },
+        ],
+      },
+      {
+        text: '💬 交流反馈',
+        items: [
+          { text: '💬 反馈与交流', link: '/docs/feedback' },
+        ],
+      },
     ],
     socialLinks: [
       {

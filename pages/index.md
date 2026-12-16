@@ -25,6 +25,9 @@ hero:
     - theme: alt
       text: 🤖 Koishi插件
       link: /docs/koishi-plugin
+    - theme: alt
+      text: 💬 反馈与交流
+      link: /docs/feedback
 
 features:
   - title: 🪽 光翼查询
