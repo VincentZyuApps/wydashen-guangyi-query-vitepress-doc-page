@@ -47,6 +47,11 @@ const apiWings = ref<WingData[]>([])
 const resultRef = ref<HTMLElement | null>(null)
 const recent = ref<RecentGuangyiEntry[]>([])
 const fromCache = ref(false)
+const elapsedMs = ref<number | null>(null)
+
+function formatElapsed(ms: number) {
+  return ms >= 1000 ? `${(ms / 1000).toFixed(2)} s` : `${Math.round(ms)} ms`
+}
 
 const sourceNote = computed(() =>
   fromCache.value
@@ -157,12 +162,14 @@ async function query() {
   error.value = ''
   apiWings.value = []
   role.value = ''
+  elapsedMs.value = null
   if (!/^\d{6,12}$/.test(id)) {
     error.value = '请输入正确的角色短 ID（6~12 位数字）'
     return
   }
   loading.value = true
   try {
+    const startedAt = performance.now()
     const res = await getJson<LightResponse>(
       `${LINES[line.value].base}/queryGuangyi?id=${encodeURIComponent(id)}`,
     )
@@ -173,6 +180,7 @@ async function query() {
     if (!Array.isArray(inner.wing_buffs)) {
       throw new Error('返回数据缺少 wing_buffs')
     }
+    elapsedMs.value = performance.now() - startedAt
     role.value = res.roleId || id
     apiWings.value = inner.wing_buffs as WingData[]
     fromCache.value = false
@@ -204,6 +212,7 @@ function applyRecent(id: string) {
   apiWings.value = entry.wings
   error.value = ''
   fromCache.value = true
+  elapsedMs.value = null
 }
 
 function refresh() {
@@ -265,6 +274,7 @@ function onClearRecent() {
           <h2 class="result-title">光翼情况</h2>
           <p class="result-sub">
             角色：{{ role }} · 线路：{{ LINES[line].label }}
+            <span v-if="!fromCache && elapsedMs !== null" class="query-elapsed"> · ⏱ 查询用时 {{ formatElapsed(elapsedMs) }}</span>
           </p>
         </div>
         <div class="result-actions">

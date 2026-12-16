@@ -262,6 +262,11 @@
   font-size: 13px;
 }
 
+.query-elapsed {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
 .data-source-note {
   margin: 6px 0 0;
   font-size: 12px;

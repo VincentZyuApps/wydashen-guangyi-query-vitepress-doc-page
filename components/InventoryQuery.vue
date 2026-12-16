@@ -72,6 +72,11 @@ const data = ref<InventoryResponse | null>(null)
 const resultRef = ref<HTMLElement | null>(null)
 const recent = ref<RecentInventoryEntry[]>([])
 const fromCache = ref(false)
+const elapsedMs = ref<number | null>(null)
+
+function formatElapsed(ms: number) {
+  return ms >= 1000 ? `${(ms / 1000).toFixed(2)} s` : `${Math.round(ms)} ms`
+}
 
 const sourceNote = computed(() =>
   fromCache.value
@@ -102,18 +107,21 @@ async function query() {
   error.value = ''
   data.value = null
   role.value = ''
+  elapsedMs.value = null
   if (!UUID_RE.test(id)) {
     error.value = '请输入正确的角色原 ID（长UUID），暂不支持短 ID'
     return
   }
   loading.value = true
   try {
+    const startedAt = performance.now()
     const res = await getJson<InventoryResponse>(
       `${LINES[line.value].base}/queryCbgInv?id=${encodeURIComponent(id)}`,
     )
     if (!res.success) {
       throw new Error(res.message || '查询失败')
     }
+    elapsedMs.value = performance.now() - startedAt
     role.value = res.roleId || id
     data.value = res
     fromCache.value = false
@@ -144,6 +152,7 @@ function applyRecent(id: string) {
   data.value = entry.response
   error.value = ''
   fromCache.value = true
+  elapsedMs.value = null
 }
 
 function refresh() {
@@ -199,6 +208,7 @@ function onClearRecent() {
           <h2 class="result-title">藏宝阁衣柜</h2>
           <p class="result-sub">
             角色：{{ role }} · 线路：{{ LINES[line].label }}
+            <span v-if="!fromCache && elapsedMs !== null" class="query-elapsed"> · ⏱ 查询用时 {{ formatElapsed(elapsedMs) }}</span>
           </p>
         </div>
         <div class="result-actions">
