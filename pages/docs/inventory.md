@@ -30,5 +30,5 @@ import InventoryQuery from '../../components/InventoryQuery.vue'
 5. **三种结果风格与导出**：结果卡片支持 **VitePress / LXGW / Apple** 三种风格即时切换并记住偏好，也可 **复制图片 / 下载图片** 便于分享。
 
 ::: tip 还没有角色原 ID？
-可以参考 [获取游戏 ID 教程](/docs/tutorial) 获取角色原 ID（长 UUID）。
+可以参考 [获取游戏 ID 教程](/docs/tutorial) 在游戏内获取并复制角色原 ID（长 UUID）。
 :::
