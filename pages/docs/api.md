@@ -2,12 +2,12 @@
 
 公网仅开放 3 个接口，其余管理端点不对外网开放。
 
-## 线路
+## 🌐 线路
 
 - 国内直连：`https://guangyi.vincentzyu233.cn`
 - CF 线路：`https://cf-guangyi.vincentzyu233.cn`
 
-## `GET /checkHealth`
+## 🩺 `GET /checkHealth`
 
 精简健康检查。
 
@@ -26,7 +26,7 @@ curl "https://cf-guangyi.vincentzyu233.cn/checkHealth"
 
 > 仅用于存活探活，**不暴露**任何藏宝阁/Token 内部状态；详细状态见管理端 `/checkStatus`（局域网）。
 
-## `GET /queryGuangyi?id=<短ID>`
+## 🪽 `GET /queryGuangyi?id=<短ID>`
 
 ```bash
 curl "https://cf-guangyi.vincentzyu233.cn/queryGuangyi?id=100000001"
@@ -54,7 +54,7 @@ curl "https://cf-guangyi.vincentzyu233.cn/queryGuangyi?id=100000001"
 
 > 原始响应中 `data.result` 是 JSON 字符串，需要再 `JSON.parse` 一次才能得到上面的对象。
 
-## `GET /queryCbgInv?id=<长UUID>`
+## 👗 `GET /queryCbgInv?id=<长UUID>`
 
 ```bash
 curl "https://cf-guangyi.vincentzyu233.cn/queryCbgInv?id=123e4567-e89b-12d3-a456-426614174000"
@@ -95,7 +95,7 @@ curl "https://cf-guangyi.vincentzyu233.cn/queryCbgInv?id=123e4567-e89b-12d3-a456
 }
 ```
 
-## 错误
+## ⚠️ 错误
 
 | 状态码 | 说明 |
 | :--- | :--- |

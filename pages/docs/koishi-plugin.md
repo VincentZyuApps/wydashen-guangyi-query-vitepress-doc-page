@@ -12,7 +12,7 @@
   <a href="https://gitee.com/vincent-zyu/koishi-plugin-wydashen-guangyi-query" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Gitee-仓库主页-C71D23?logo=gitee&style=flat-square" alt="Gitee" /></a>
 </div>
 
-## 功能特性
+## ✨ 功能特性
 
 - 🪽 光翼查询：输入角色短 ID，返回收集概览
 - 🖼️ 双引擎出图：Puppeteer 高清长图或 Canvas 快速渲染
@@ -20,7 +20,7 @@
 - 🎒 藏宝阁衣柜：配合本站 API（长UUID 查询）
 - 📚 内置「获取 ID」教程图
 
-## 安装
+## 📦 安装
 
 在 Koishi 控制台「插件市场」或「依赖管理」搜索安装，或在 monorepo 中（使用 npm 也可以）：
 
@@ -28,7 +28,7 @@
 yarn add koishi-plugin-wydashen-guangyi-query
 ```
 
-## 指令一览
+## 📜 指令一览
 
 | 指令 | 别名 | 说明 |
 | :--- | :--- | :--- |
@@ -39,7 +39,7 @@ yarn add koishi-plugin-wydashen-guangyi-query
 | `获取光遇国服玩家id方法` | atw | 发送获取 ID 教程图 |
 | `刷新光翼` | awa_refresh_guangyi | 刷新光翼映射数据 |
 
-## 简单使用
+## 🚀 简单使用
 
 ```
 查询光翼 100000001
@@ -47,7 +47,7 @@ yarn add koishi-plugin-wydashen-guangyi-query
 
 机器人会返回该角色的光翼收集长图。
 
-## 效果预览
+## 🖼️ 效果预览
 
 > 以下示例图直接引用插件仓库 main 分支的 GitHub raw 资源。
 
