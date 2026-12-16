@@ -30,6 +30,9 @@ VitePress 交互式文档与数据可视化站点：光翼与藏宝阁衣柜在�
 ### 👗 衣柜查询
 [![衣柜查询预览](preview/inventory.png)](https://vincentzyuapps.github.io/wydashen-guangyi-query-vitepress-doc-page/)
 
+### 📱 获取游戏 ID 教程
+[![获取游戏 ID 教程预览](preview/tutorial.png)](https://vincentzyuapps.github.io/wydashen-guangyi-query-vitepress-doc-page/docs/tutorial)
+
 ---
 
 ## 本地运行（默认端口 61127）
