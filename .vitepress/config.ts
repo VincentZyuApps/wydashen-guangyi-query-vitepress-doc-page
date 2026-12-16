@@ -1,7 +1,11 @@
+import { execFileSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vitepress'
 
 const base = '/wydashen-guangyi-query-vitepress-doc-page/'
+const repoRoot = fileURLToPath(new URL('..', import.meta.url))
+
+const buildTime = new Date()
 
 // 构建戳（精确到分钟，北京时间）：20261127_1317
 // 用于图标 URL 的 ?timestamp=，每次部署自动变化以绕过 CDN/CF 旧缓存
@@ -14,9 +18,25 @@ const buildStamp = new Intl.DateTimeFormat('sv-SE', {
   minute: '2-digit',
   hour12: false,
 })
-  .format(new Date())
+  .format(buildTime)
   .replace(/[-:]/g, '')
   .replace(' ', '_')
+
+function readGitValue(args: string[]) {
+  try {
+    return execFileSync('git', ['-C', repoRoot, ...args], {
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+    }).trim()
+  } catch {
+    return ''
+  }
+}
+
+const lastCommitTime =
+  process.env.LAST_COMMIT_TIME?.trim() || readGitValue(['log', '-1', '--format=%cI'])
+const lastCommitSha =
+  process.env.LAST_COMMIT_SHA?.trim() || readGitValue(['rev-parse', '--short', 'HEAD'])
 
 export default defineConfig({
   srcDir: './pages',
@@ -98,6 +118,9 @@ export default defineConfig({
     },
     define: {
       __BUILD_STAMP__: JSON.stringify(buildStamp),
+      __BUILD_TIME__: JSON.stringify(buildTime.toISOString()),
+      __LAST_COMMIT_TIME__: JSON.stringify(lastCommitTime),
+      __LAST_COMMIT_SHA__: JSON.stringify(lastCommitSha),
     },
   },
 })
