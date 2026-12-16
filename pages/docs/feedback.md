@@ -17,7 +17,7 @@ title: 反馈与交流
 群号：**1085190201**
 
 <div style="margin-top: 16px;">
-  <img src="/qq-group-qrcode.jpg" alt="QQ 交流群二维码" style="max-width: 280px; border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,0.12);" />
+  <img src="/qq-group-qrcode.jpg" alt="QQ 交流群二维码" style="width: 100%; max-width: 360px; border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,0.12);" />
 </div>
 
 ::: tip 当前优先级
