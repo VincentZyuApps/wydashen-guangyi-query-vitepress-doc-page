@@ -35,6 +35,7 @@ interface RecentInventoryEntry {
 
 const RECENT_KEY = 'wgd:recent:inventory:v1'
 const STYLE_KEY = 'wgd:inventory:style'
+const LINE_KEY = 'wgd:inventory:line'
 
 const savedStyle = (typeof localStorage !== 'undefined' ? localStorage.getItem(STYLE_KEY) : null) as InventoryStyle | null
 const style = ref<InventoryStyle>(savedStyle || 'lxgw')
@@ -64,7 +65,15 @@ const styleComp = computed(() =>
 )
 
 const uuid = ref('')
-const line = ref<Line>('direct')
+const savedLine = typeof localStorage !== 'undefined' ? (localStorage.getItem(LINE_KEY) as Line | null) : null
+const line = ref<Line>(savedLine === 'cf' ? 'cf' : 'direct')
+watch(line, (v) => {
+  try {
+    localStorage.setItem(LINE_KEY, v)
+  } catch {
+    /* ignore */
+  }
+})
 const loading = ref(false)
 const error = ref('')
 const role = ref('')

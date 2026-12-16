@@ -37,9 +37,18 @@ interface RecentGuangyiEntry {
 }
 
 const RECENT_KEY = 'wgd:recent:guangyi:v1'
+const LINE_KEY = 'wgd:guangyi:line'
 
 const roleId = ref('')
-const line = ref<Line>('direct')
+const savedLine = typeof localStorage !== 'undefined' ? (localStorage.getItem(LINE_KEY) as Line | null) : null
+const line = ref<Line>(savedLine === 'cf' ? 'cf' : 'direct')
+watch(line, (v) => {
+  try {
+    localStorage.setItem(LINE_KEY, v)
+  } catch {
+    /* ignore */
+  }
+})
 const loading = ref(false)
 const error = ref('')
 const role = ref('')
