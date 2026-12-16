@@ -74,6 +74,11 @@ export default defineConfig({
           items: [
             { text: '📖 API 接口文档', link: '/docs/api' },
             { text: '🤖 Koishi 插件手册', link: '/docs/koishi-plugin' },
+          ],
+        },
+        {
+          text: '💬 交流反馈',
+          items: [
             { text: '💬 反馈与交流', link: '/docs/feedback' },
           ],
         },
