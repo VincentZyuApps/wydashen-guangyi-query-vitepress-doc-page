@@ -714,9 +714,10 @@
 /* ===== QQ Bot 入口页 ===== */
 .qqbot-page {
   max-width: 980px;
-  margin: 0 auto;
+  margin: 40px auto 0;
 }
 
+.qqbot-avatar-column { display: flex; flex: 0 0 auto; flex-direction: column; align-items: center; gap: 8px; }
 .qqbot-card {
   display: flex;
   align-items: center;
@@ -750,6 +751,10 @@
   border-radius: 24px;
   box-shadow: 0 8px 24px -12px rgba(11, 23, 56, 0.55);
 }
+
+.qqbot-avatar-legacy-link { display: inline-flex; align-items: center; gap: 6px; color: var(--vp-c-text-3) !important; font-size: 11px; line-height: 1.2; text-decoration: none !important; transition: color 0.18s ease, transform 0.18s ease; }
+.qqbot-avatar-legacy-link:hover { color: var(--vp-c-brand-1) !important; transform: translateY(-1px); }
+.qqbot-avatar-legacy { display: block; width: 52px; height: 52px; object-fit: cover; border: 2px solid var(--vp-c-bg-elv); border-radius: 14px; box-shadow: 0 4px 12px -8px rgba(11, 23, 56, 0.55); }
 
 .qqbot-copy { min-width: 0; }
 .qqbot-kicker { margin: 0 0 8px; color: var(--vp-c-brand-1); font-weight: 700; }
@@ -786,6 +791,7 @@
 @media (max-width: 640px) {
   .qqbot-card { flex-direction: column; align-items: flex-start; gap: 18px; padding: 20px; }
   .qqbot-avatar { width: 112px; height: 112px; }
+  .qqbot-avatar-legacy { width: 46px; height: 46px; }
   .qqbot-copy h2 { font-size: 23px; }
   .qqbot-grid { grid-template-columns: 1fr; }
 }
