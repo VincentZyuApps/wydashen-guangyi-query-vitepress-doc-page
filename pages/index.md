@@ -26,6 +26,9 @@ hero:
       text: 🤖 Koishi插件
       link: /docs/koishi-plugin
     - theme: alt
+      text: 🤖 使用 QQ Bot
+      link: /docs/qqbot
+    - theme: alt
       text: 💬 反馈与交流
       link: /docs/feedback
 
