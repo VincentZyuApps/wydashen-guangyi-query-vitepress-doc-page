@@ -76,7 +76,7 @@ export default defineConfig({
       {
         text: '💬 交流反馈',
         items: [
-          { text: '💬 反馈与交流', link: '/docs/qq-group' },
+            { text: '👥 QQ 群', link: '/docs/qq-group' },
         ],
       },
     ],
@@ -115,7 +115,7 @@ export default defineConfig({
         {
           text: '💬 交流反馈',
           items: [
-            { text: '💬 反馈与交流', link: '/docs/qq-group' },
+          { text: '👥 QQ 群', link: '/docs/qq-group' },
           ],
         },
       ],
