@@ -30,7 +30,7 @@ hero:
       link: /docs/qqbot
     - theme: alt
       text: 💬 反馈与交流
-      link: /docs/feedback
+      link: /docs/qq-group
 
 features:
   - title: 🪽 光翼查询
