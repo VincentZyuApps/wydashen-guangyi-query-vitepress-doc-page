@@ -734,12 +734,13 @@
   flex: 0 0 auto;
   border-radius: 24px;
   line-height: 0;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, filter 0.28s ease;
 }
 
 .qqbot-avatar-link:hover {
-  transform: translateY(-3px) rotate(-1deg);
-  box-shadow: 0 16px 32px -16px var(--vp-c-brand-1);
+  transform: translateY(-4px) rotate(-1deg) scale(1.03);
+  box-shadow: 0 18px 36px -16px var(--vp-c-brand-1);
+  filter: saturate(1.06);
 }
 
 .qqbot-avatar {
@@ -750,11 +751,15 @@
   border: 4px solid var(--vp-c-bg-elv);
   border-radius: 24px;
   box-shadow: 0 8px 24px -12px rgba(11, 23, 56, 0.55);
+  transition: border-color 0.28s ease;
 }
 
-.qqbot-avatar-legacy-link { display: inline-flex; align-items: center; gap: 6px; color: var(--vp-c-text-3) !important; font-size: 11px; line-height: 1.2; text-decoration: none !important; transition: color 0.18s ease, transform 0.18s ease; }
-.qqbot-avatar-legacy-link:hover { color: var(--vp-c-brand-1) !important; transform: translateY(-1px); }
-.qqbot-avatar-legacy { display: block; width: 52px; height: 52px; object-fit: cover; border: 2px solid var(--vp-c-bg-elv); border-radius: 14px; box-shadow: 0 4px 12px -8px rgba(11, 23, 56, 0.55); }
+.qqbot-avatar-link:hover .qqbot-avatar { border-color: var(--vp-c-brand-soft); }
+
+.qqbot-avatar-legacy-link { display: inline-flex; align-items: center; gap: 6px; color: var(--vp-c-text-3) !important; font-size: 11px; line-height: 1.2; text-decoration: none !important; transition: color 0.22s ease, transform 0.22s ease; }
+.qqbot-avatar-legacy-link:hover { color: var(--vp-c-brand-1) !important; transform: translateY(-2px); }
+.qqbot-avatar-legacy { display: block; width: 52px; height: 52px; object-fit: cover; border: 2px solid var(--vp-c-bg-elv); border-radius: 14px; box-shadow: 0 4px 12px -8px rgba(11, 23, 56, 0.55); transition: border-color 0.22s ease, box-shadow 0.22s ease; }
+.qqbot-avatar-legacy-link:hover .qqbot-avatar-legacy { border-color: var(--vp-c-brand-1); box-shadow: 0 8px 18px -10px var(--vp-c-brand-1); }
 
 .qqbot-copy { min-width: 0; }
 .qqbot-kicker { margin: 0 0 8px; color: var(--vp-c-brand-1); font-weight: 700; }
@@ -787,6 +792,20 @@
 .qqbot-note p { margin: 0 0 12px; color: var(--vp-c-text-2); line-height: 1.7; }
 .qqbot-inline-link { min-height: 34px; padding: 0 12px; font-size: 13px; }
 .qqbot-tip { margin: 16px 0 0; padding: 12px 14px; border-left: 3px solid var(--vp-c-brand-1); border-radius: 8px; background: var(--vp-c-brand-soft); color: var(--vp-c-text-2); }
+
+@media (prefers-reduced-motion: reduce) {
+  .qqbot-avatar-link,
+  .qqbot-avatar,
+  .qqbot-avatar-legacy-link,
+  .qqbot-avatar-legacy {
+    transition-duration: 0.01ms;
+  }
+
+  .qqbot-avatar-link:hover,
+  .qqbot-avatar-legacy-link:hover {
+    transform: none;
+  }
+}
 
 @media (max-width: 640px) {
   .qqbot-card { flex-direction: column; align-items: flex-start; gap: 18px; padding: 20px; }
